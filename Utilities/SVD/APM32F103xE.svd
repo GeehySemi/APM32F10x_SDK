@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!-- File naming: <gigadevice>_<APM32F10xxx>.svd -->
-<device schemaVersion="1.1" xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
+<device schemaVersion="1.1" xmlns:xs="http://www.w3.org/2001/XMLSchema-instance"
+    xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
     <name>APM32F103xE</name>
     <version>1.0</version>
-    <description>APM32F103xE SVD APM32F103xE ARM 32-bit Cortex-M3 Microcontroller based device</description>
+    <description>APM32F103xE SVD APM32F103xE ARM 32-bit Cortex-M3 Microcontroller based
+        device</description>
     <cpu>
         <name>CM3</name>
         <revision>r2p1</revision>
@@ -2833,10 +2835,10 @@
                 </register>
             </registers>
         </peripheral>
-        <peripheral derivedFrom="DMA1">
+        <peripheral>
             <name>DMA2</name>
-
-
+            <description>DMA2 controller</description>
+            <groupName>DMA</groupName>
             <baseAddress>0x40020400</baseAddress>
             <addressBlock>
                 <offset>0x0</offset>
@@ -2863,6 +2865,1024 @@
                 <description>DMA2 Channel4 and DMA2 Channel5 global interrupt</description>
                 <value>59</value>
             </interrupt>
+            <registers>
+                <register>
+                    <name>INTSTS</name>
+                    <displayName>INTSTS</displayName>
+                    <description>DMA Interrupt status register (DMA_INTSTS)</description>
+                    <addressOffset>0x0</addressOffset>
+                    <size>0x20</size>
+                    <access>read-only</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>GINTFLG1</name>
+                            <description>Channel 1 Global interrupt flag</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TCFLG1</name>
+                            <description>Channel 1 Transfer Complete flag</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>HTFLG1</name>
+                            <description>Channel 1 Half Transfer Complete flag</description>
+                            <bitOffset>2</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TERRFLG1</name>
+                            <description>Channel 1 Transfer Error flag</description>
+                            <bitOffset>3</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>GINTFLG2</name>
+                            <description>Channel 2 Global interrupt flag</description>
+                            <bitOffset>4</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TCFLG2</name>
+                            <description>Channel 2 Transfer Complete flag</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>HTFLG2</name>
+                            <description>Channel 2 Half Transfer Complete flag</description>
+                            <bitOffset>6</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TERRFLG2</name>
+                            <description>Channel 2 Transfer Error flag</description>
+                            <bitOffset>7</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>GINTFLG3</name>
+                            <description>Channel 3 Global interrupt flag</description>
+                            <bitOffset>8</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TCFLG3</name>
+                            <description>Channel 3 Transfer Complete flag</description>
+                            <bitOffset>9</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>HTFLG3</name>
+                            <description>Channel 3 Half Transfer Complete flag</description>
+                            <bitOffset>10</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TERRFLG3</name>
+                            <description>Channel 3 Transfer Error flag</description>
+                            <bitOffset>11</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>GINTFLG4</name>
+                            <description>Channel 4 Global interrupt flag</description>
+                            <bitOffset>12</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TCFLG4</name>
+                            <description>Channel 4 Transfer Complete flag</description>
+                            <bitOffset>13</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>HTFLG4</name>
+                            <description>Channel 4 Half Transfer Complete flag</description>
+                            <bitOffset>14</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TERRFLG4</name>
+                            <description>Channel 4 Transfer Error flag</description>
+                            <bitOffset>15</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>GINTFLG5</name>
+                            <description>Channel 5 Global interrupt flag</description>
+                            <bitOffset>16</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TCFLG5</name>
+                            <description>Channel 5 Transfer Complete flag</description>
+                            <bitOffset>17</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>HTFLG5</name>
+                            <description>Channel 5 Half Transfer Complete flag</description>
+                            <bitOffset>18</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TERRFLG5</name>
+                            <description>Channel 5 Transfer Error flag</description>
+                            <bitOffset>19</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>INTFCLR</name>
+                    <displayName>INTFCLR</displayName>
+                    <description>DMA Interrupt reset register (DMA_INTFCLR)</description>
+                    <addressOffset>0x4</addressOffset>
+                    <size>0x20</size>
+                    <access>write-only</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>GINTCLR1</name>
+                            <description>Channel 1 Global interrupt reset</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>GINTCLR2</name>
+                            <description>Channel 2 Global interrupt reset</description>
+                            <bitOffset>4</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>GINTCLR3</name>
+                            <description>Channel 3 Global interrupt reset</description>
+                            <bitOffset>8</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>GINTCLR4</name>
+                            <description>Channel 4 Global interrupt reset</description>
+                            <bitOffset>12</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>GINTCLR5</name>
+                            <description>Channel 5 Global interrupt reset</description>
+                            <bitOffset>16</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TCCLR1</name>
+                            <description>Channel 1 Transfer Complete reset</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TCCLR2</name>
+                            <description>Channel 2 Transfer Complete reset</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TCCLR3</name>
+                            <description>Channel 3 Transfer Complete reset</description>
+                            <bitOffset>9</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TCCLR4</name>
+                            <description>Channel 4 Transfer Complete reset</description>
+                            <bitOffset>13</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TCCLR5</name>
+                            <description>Channel 5 Transfer Complete reset</description>
+                            <bitOffset>17</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>HTCLR1</name>
+                            <description>Channel 1 Half Transfer reset</description>
+                            <bitOffset>2</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>HTCLR2</name>
+                            <description>Channel 2 Half Transfer reset</description>
+                            <bitOffset>6</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>HTCLR3</name>
+                            <description>Channel 3 Half Transfer reset</description>
+                            <bitOffset>10</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>HTCLR4</name>
+                            <description>Channel 4 Half Transfer reset</description>
+                            <bitOffset>14</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>HTCLR5</name>
+                            <description>Channel 5 Half Transfer reset</description>
+                            <bitOffset>18</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TERRCLR1</name>
+                            <description>Channel 1 Transfer Error reset</description>
+                            <bitOffset>3</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TERRCLR2</name>
+                            <description>Channel 2 Transfer Error reset</description>
+                            <bitOffset>7</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TERRCLR3</name>
+                            <description>Channel 3 Transfer Error reset</description>
+                            <bitOffset>11</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TERRCLR4</name>
+                            <description>Channel 4 Transfer Error reset</description>
+                            <bitOffset>15</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TERRCLR5</name>
+                            <description>Channel 5 Transfer Error reset</description>
+                            <bitOffset>19</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CHCFG1</name>
+                    <displayName>CHCFG1</displayName>
+                    <description>DMA channel 1 configuration register </description>
+                    <addressOffset>0x8</addressOffset>
+                    <size>0x20</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>CHEN</name>
+                            <description>Channel enable</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TCINTEN</name>
+                            <description>Transfer complete interrupt enable</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>HTINTEN</name>
+                            <description>Half Transfer interrupt enable</description>
+                            <bitOffset>2</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TERRINTEN</name>
+                            <description>Transfer error interrupt enable</description>
+                            <bitOffset>3</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>DIRCFG</name>
+                            <description>Data transfer direction</description>
+                            <bitOffset>4</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>CIRMODE</name>
+                            <description>Circular mode</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>PERIMODE</name>
+                            <description>Peripheral increment mode</description>
+                            <bitOffset>6</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>MIMODE</name>
+                            <description>Memory increment mode</description>
+                            <bitOffset>7</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>PERSIZE</name>
+                            <description>Peripheral size</description>
+                            <bitOffset>8</bitOffset>
+                            <bitWidth>2</bitWidth>
+                        </field>
+                        <field>
+                            <name>MEMSIZE</name>
+                            <description>Memory size</description>
+                            <bitOffset>10</bitOffset>
+                            <bitWidth>2</bitWidth>
+                        </field>
+                        <field>
+                            <name>CHPL</name>
+                            <description>Channel Priority level</description>
+                            <bitOffset>12</bitOffset>
+                            <bitWidth>2</bitWidth>
+                        </field>
+                        <field>
+                            <name>M2MMODE</name>
+                            <description>Memory to memory mode</description>
+                            <bitOffset>14</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CHNDATA1</name>
+                    <displayName>CHNDATA1</displayName>
+                    <description>DMA channel 1 number of data register</description>
+                    <addressOffset>0xC</addressOffset>
+                    <size>0x20</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>NDATA</name>
+                            <description>Number of data to transfer</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>16</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CHPADDR1</name>
+                    <displayName>CHPADDR1</displayName>
+                    <description>DMA channel 1 peripheral address register</description>
+                    <addressOffset>0x10</addressOffset>
+                    <size>0x20</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>PERADDR</name>
+                            <description>Peripheral address</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>32</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CHMADDR1</name>
+                    <displayName>CHMADDR1</displayName>
+                    <description>DMA channel 1 memory address register</description>
+                    <addressOffset>0x14</addressOffset>
+                    <size>0x20</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>MEMADDR</name>
+                            <description>Memory address</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>32</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CHCFG2</name>
+                    <displayName>CHCFG2</displayName>
+                    <description>DMA channel 2 configuration register </description>
+                    <addressOffset>0x1C</addressOffset>
+                    <size>0x20</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>CHEN</name>
+                            <description>Channel enable</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TCINTEN</name>
+                            <description>Transfer complete interrupt enable</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>HTINTEN</name>
+                            <description>Half Transfer interrupt enable</description>
+                            <bitOffset>2</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>TERRINTEN</name>
+                            <description>Transfer error interrupt enable</description>
+                            <bitOffset>3</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>DIRCFG</name>
+                            <description>Data transfer direction</description>
+                            <bitOffset>4</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>CIRMODE</name>
+                            <description>Circular mode</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>PERIMODE</name>
+                            <description>Peripheral increment mode</description>
+                            <bitOffset>6</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>MIMODE</name>
+                            <description>Memory increment mode</description>
+                            <bitOffset>7</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                        <field>
+                            <name>PERSIZE</name>
+                            <description>Peripheral size</description>
+                            <bitOffset>8</bitOffset>
+                            <bitWidth>2</bitWidth>
+                        </field>
+                        <field>
+                            <name>MEMSIZE</name>
+                            <description>Memory size</description>
+                            <bitOffset>10</bitOffset>
+                            <bitWidth>2</bitWidth>
+                        </field>
+                        <field>
+                            <name>CHPL</name>
+                            <description>Channel Priority level</description>
+                            <bitOffset>12</bitOffset>
+                            <bitWidth>2</bitWidth>
+                        </field>
+                        <field>
+                            <name>M2MMODE</name>
+                            <description>Memory to memory mode</description>
+                            <bitOffset>14</bitOffset>
+                            <bitWidth>1</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CHNDATA2</name>
+                    <displayName>CHNDATA2</displayName>
+                    <description>DMA channel 2 number of data register</description>
+                    <addressOffset>0x20</addressOffset>
+                    <size>0x20</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>NDATA</name>
+                            <description>Number of data to transfer</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>16</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CHPADDR2</name>
+                    <displayName>CHPADDR2</displayName>
+                    <description>DMA channel 2 peripheral address register</description>
+                    <addressOffset>0x24</addressOffset>
+                    <size>0x20</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>PERADDR</name>
+                            <description>Peripheral address</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>32</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CHMADDR2</name>
+                    <displayName>CHMADDR2</displayName>
+                    <description>DMA channel 2 memory address register</description>
+                    <addressOffset>0x28</addressOffset>
+                    <size>0x20</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>MEMADDR</name>
+                            <description>Memory address</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>32</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CHCFG3</name>
+                    <displayName>CHCFG3</displayName>
+
+                    <description>DMA channel 3 configuration register </description>
+                    <addressOffset>0x30</addressOffset>
+                    <size>0x20</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>CHEN</name>
+                            <description>Channel enable</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>TCINTEN</name>
+                            <description>Transfer complete interrupt enable</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>HTINTEN</name>
+                            <description>Half Transfer interrupt enable</description>
+                            <bitOffset>2</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>TERRINTEN</name>
+                            <description>Transfer error interrupt enable</description>
+                            <bitOffset>3</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>DIRCFG</name>
+                            <description>Data transfer direction</description>
+                            <bitOffset>4</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>CIRMODE</name>
+                            <description>Circular mode</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>PERIMODE</name>
+                            <description>Peripheral increment mode</description>
+                            <bitOffset>6</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>MIMODE</name>
+                            <description>Memory increment mode</description>
+                            <bitOffset>7</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>PERSIZE</name>
+                            <description>Peripheral size</description>
+                            <bitOffset>8</bitOffset>
+                            <bitWidth>2</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>MEMSIZE</name>
+                            <description>Memory size</description>
+                            <bitOffset>10</bitOffset>
+                            <bitWidth>2</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>CHPL</name>
+                            <description>Channel Priority level</description>
+                            <bitOffset>12</bitOffset>
+                            <bitWidth>2</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>M2MMODE</name>
+                            <description>Memory to memory mode</description>
+                            <bitOffset>14</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CHNDATA3</name>
+                    <displayName>CHNDATA3</displayName>
+
+                    <description>DMA channel 3 number of data register</description>
+                    <addressOffset>0x34</addressOffset>
+                    <size>0x20</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>NDATA</name>
+                            <description>Number of data to transfer</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>16</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CHPADDR3</name>
+                    <displayName>CHPADDR3</displayName>
+
+                    <description>DMA channel 3 peripheral address register</description>
+                    <addressOffset>0x38</addressOffset>
+                    <size>0x20</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>PERADDR</name>
+                            <description>Peripheral address</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>32</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CHMADDR3</name>
+                    <displayName>CHMADDR3</displayName>
+
+                    <description>DMA channel 3 memory address register</description>
+                    <addressOffset>0x3C</addressOffset>
+                    <size>0x20</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>MEMADDR</name>
+                            <description>Memory address</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>32</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CHCFG4</name>
+                    <displayName>CHCFG4</displayName>
+
+                    <description>DMA channel 4 configuration register </description>
+                    <addressOffset>0x44</addressOffset>
+                    <size>0x20</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>CHEN</name>
+                            <description>Channel enable</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>TCINTEN</name>
+                            <description>Transfer complete interrupt enable</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>HTINTEN</name>
+                            <description>Half Transfer interrupt enable</description>
+                            <bitOffset>2</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>TERRINTEN</name>
+                            <description>Transfer error interrupt enable</description>
+                            <bitOffset>3</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>DIRCFG</name>
+                            <description>Data transfer direction</description>
+                            <bitOffset>4</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>CIRMODE</name>
+                            <description>Circular mode</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>PERIMODE</name>
+                            <description>Peripheral increment mode</description>
+                            <bitOffset>6</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>MIMODE</name>
+                            <description>Memory increment mode</description>
+                            <bitOffset>7</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>PERSIZE</name>
+                            <description>Peripheral size</description>
+                            <bitOffset>8</bitOffset>
+                            <bitWidth>2</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>MEMSIZE</name>
+                            <description>Memory size</description>
+                            <bitOffset>10</bitOffset>
+                            <bitWidth>2</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>CHPL</name>
+                            <description>Channel Priority level</description>
+                            <bitOffset>12</bitOffset>
+                            <bitWidth>2</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>M2MMODE</name>
+                            <description>Memory to memory mode</description>
+                            <bitOffset>14</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CHNDATA4</name>
+                    <displayName>CHNDATA4</displayName>
+
+                    <description>DMA channel 4 number of data register</description>
+                    <addressOffset>0x48</addressOffset>
+                    <size>0x20</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>NDATA</name>
+                            <description>Number of data to transfer</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>16</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CHPADDR4</name>
+                    <displayName>CHPADDR4</displayName>
+
+                    <description>DMA channel 4 peripheral address register</description>
+                    <addressOffset>0x4C</addressOffset>
+                    <size>0x20</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>PERADDR</name>
+                            <description>Peripheral address</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>32</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CHMADDR4</name>
+                    <displayName>CHMADDR4</displayName>
+
+                    <description>DMA channel 4 memory address register</description>
+                    <addressOffset>0x50</addressOffset>
+                    <size>0x20</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>MEMADDR</name>
+                            <description>Memory address</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>32</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CHCFG5</name>
+                    <displayName>CHCFG5</displayName>
+
+                    <description>DMA channel 5 configuration register </description>
+                    <addressOffset>0x58</addressOffset>
+                    <size>0x20</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>CHEN</name>
+                            <description>Channel enable</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>TCINTEN</name>
+                            <description>Transfer complete interrupt enable</description>
+                            <bitOffset>1</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>HTINTEN</name>
+                            <description>Half Transfer interrupt enable</description>
+                            <bitOffset>2</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>TERRINTEN</name>
+                            <description>Transfer error interrupt enable</description>
+                            <bitOffset>3</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>DIRCFG</name>
+                            <description>Data transfer direction</description>
+                            <bitOffset>4</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>CIRMODE</name>
+                            <description>Circular mode</description>
+                            <bitOffset>5</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>PERIMODE</name>
+                            <description>Peripheral increment mode</description>
+                            <bitOffset>6</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>MIMODE</name>
+                            <description>Memory increment mode</description>
+                            <bitOffset>7</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>PERSIZE</name>
+                            <description>Peripheral size</description>
+                            <bitOffset>8</bitOffset>
+                            <bitWidth>2</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>MEMSIZE</name>
+                            <description>Memory size</description>
+                            <bitOffset>10</bitOffset>
+                            <bitWidth>2</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>CHPL</name>
+                            <description>Channel Priority level</description>
+                            <bitOffset>12</bitOffset>
+                            <bitWidth>2</bitWidth>
+
+
+                        </field>
+                        <field>
+                            <name>M2MMODE</name>
+                            <description>Memory to memory mode</description>
+                            <bitOffset>14</bitOffset>
+                            <bitWidth>1</bitWidth>
+
+
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CHNDATA5</name>
+                    <displayName>CHNDATA5</displayName>
+
+                    <description>DMA channel 5 number of data register</description>
+                    <addressOffset>0x5C</addressOffset>
+                    <size>0x20</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>NDATA</name>
+                            <description>Number of data to transfer</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>16</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CHPADDR5</name>
+                    <displayName>CHPADDR5</displayName>
+
+                    <description>DMA channel 5 peripheral address register</description>
+                    <addressOffset>0x60</addressOffset>
+                    <size>0x20</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>PERADDR</name>
+                            <description>Peripheral address</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>32</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+                <register>
+                    <name>CHMADDR5</name>
+                    <displayName>CHMADDR5</displayName>
+
+                    <description>DMA channel 5 memory address register</description>
+                    <addressOffset>0x64</addressOffset>
+                    <size>0x20</size>
+                    <access>read-write</access>
+                    <resetValue>0x00000000</resetValue>
+                    <fields>
+                        <field>
+                            <name>MEMADDR</name>
+                            <description>Memory address</description>
+                            <bitOffset>0</bitOffset>
+                            <bitWidth>32</bitWidth>
+                        </field>
+                    </fields>
+                </register>
+            </registers>
         </peripheral>
         <peripheral>
             <name>USART1</name>
@@ -4433,7 +5453,8 @@
                         </field>
                         <field>
                             <name>AWDSGLEN</name>
-                            <description>Enable the watchdog on a single channel in scan mode</description>
+                            <description>Enable the watchdog on a single channel in scan
+                                mode</description>
                             <bitOffset>9</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
@@ -4534,7 +5555,8 @@
                         </field>
                         <field>
                             <name>INJEXTTRGEN</name>
-                            <description>External trigger conversion mode for injected channels</description>
+                            <description>External trigger conversion mode for injected
+                                channels</description>
                             <bitOffset>15</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
@@ -4546,7 +5568,8 @@
                         </field>
                         <field>
                             <name>REGEXTTRGEN</name>
-                            <description>External trigger conversion mode for regular channels</description>
+                            <description>External trigger conversion mode for regular
+                                channels</description>
                             <bitOffset>20</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
@@ -5169,7 +6192,8 @@
                         </field>
                         <field>
                             <name>AWDSGLEN</name>
-                            <description>Enable the watchdog on a single channel in scan mode</description>
+                            <description>Enable the watchdog on a single channel in scan
+                                mode</description>
                             <bitOffset>9</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
@@ -5270,7 +6294,8 @@
                         </field>
                         <field>
                             <name>INJEXTTRGEN</name>
-                            <description>External trigger conversion mode for injected channels</description>
+                            <description>External trigger conversion mode for injected
+                                channels</description>
                             <bitOffset>15</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
@@ -5282,7 +6307,8 @@
                         </field>
                         <field>
                             <name>REGEXTTRGEN</name>
-                            <description>External trigger conversion mode for regular channels</description>
+                            <description>External trigger conversion mode for regular
+                                channels</description>
                             <bitOffset>20</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
@@ -7202,55 +8228,64 @@
                         </field>
                         <field>
                             <name>FTEN10</name>
-                            <description>Falling trigger event configuration of line 10</description>
+                            <description>Falling trigger event configuration of line
+                                10</description>
                             <bitOffset>10</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
                             <name>FTEN11</name>
-                            <description>Falling trigger event configuration of line 11</description>
+                            <description>Falling trigger event configuration of line
+                                11</description>
                             <bitOffset>11</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
                             <name>FTEN12</name>
-                            <description>Falling trigger event configuration of line 12</description>
+                            <description>Falling trigger event configuration of line
+                                12</description>
                             <bitOffset>12</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
                             <name>FTEN13</name>
-                            <description>Falling trigger event configuration of line 13</description>
+                            <description>Falling trigger event configuration of line
+                                13</description>
                             <bitOffset>13</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
                             <name>FTEN14</name>
-                            <description>Falling trigger event configuration of line 14</description>
+                            <description>Falling trigger event configuration of line
+                                14</description>
                             <bitOffset>14</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
                             <name>FTEN15</name>
-                            <description>Falling trigger event configuration of line 15</description>
+                            <description>Falling trigger event configuration of line
+                                15</description>
                             <bitOffset>15</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
                             <name>FTEN16</name>
-                            <description>Falling trigger event configuration of line 16</description>
+                            <description>Falling trigger event configuration of line
+                                16</description>
                             <bitOffset>16</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
                             <name>FTEN17</name>
-                            <description>Falling trigger event configuration of line 17</description>
+                            <description>Falling trigger event configuration of line
+                                17</description>
                             <bitOffset>17</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
                             <name>FTEN18</name>
-                            <description>Falling trigger event configuration of line 18</description>
+                            <description>Falling trigger event configuration of line
+                                18</description>
                             <bitOffset>18</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
@@ -7551,7 +8586,8 @@
                 <register>
                     <name>REMAP1</name>
                     <displayName>REMAP1</displayName>
-                    <description>Alternate function IO remap and Serial wire JTAG configuration register (AFIO_REMAP1)</description>
+                    <description>Alternate function IO remap and Serial wire JTAG configuration
+                        register (AFIO_REMAP1)</description>
                     <addressOffset>0x04</addressOffset>
                     <size>0x20</size>
 
@@ -7643,28 +8679,32 @@
                         </field>
                         <field>
                             <name>ADC1_ETRGINJC_RMP</name>
-                            <description>ADC 1 External trigger injected conversion remapping</description>
+                            <description>ADC 1 External trigger injected conversion
+                                remapping</description>
                             <bitOffset>17</bitOffset>
                             <bitWidth>1</bitWidth>
                             <access>read-write</access>
                         </field>
                         <field>
                             <name>ADC1_ETRGREGC_RMP</name>
-                            <description>ADC 1 external trigger regular conversion remapping</description>
+                            <description>ADC 1 external trigger regular conversion
+                                remapping</description>
                             <bitOffset>18</bitOffset>
                             <bitWidth>1</bitWidth>
                             <access>read-write</access>
                         </field>
                         <field>
                             <name>ADC2_ETRGINJC_RMP</name>
-                            <description>ADC 2 external trigger injected conversion remapping</description>
+                            <description>ADC 2 external trigger injected conversion
+                                remapping</description>
                             <bitOffset>19</bitOffset>
                             <bitWidth>1</bitWidth>
                             <access>read-write</access>
                         </field>
                         <field>
                             <name>ADC2_ETRGREGC_RMP</name>
-                            <description>ADC 2 external trigger regular conversion remapping</description>
+                            <description>ADC 2 external trigger regular conversion
+                                remapping</description>
                             <bitOffset>20</bitOffset>
                             <bitWidth>1</bitWidth>
                             <access>read-write</access>
@@ -7682,7 +8722,8 @@
                 <register>
                     <name>EINTSEL1</name>
                     <displayName>EINTSEL1</displayName>
-                    <description>External interrupt configuration register1 (AFIO_EINTSEL1)</description>
+                    <description>External interrupt configuration register1
+                        (AFIO_EINTSEL1)</description>
                     <addressOffset>0x08</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -7717,7 +8758,8 @@
                 <register>
                     <name>EINTSEL2</name>
                     <displayName>EINTSEL2</displayName>
-                    <description>External interrupt configuration register2 (AFIO_EINTSEL2)</description>
+                    <description>External interrupt configuration register2
+                        (AFIO_EINTSEL2)</description>
                     <addressOffset>0x0C</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -7752,7 +8794,8 @@
                 <register>
                     <name>EINTSEL3</name>
                     <displayName>EINTSEL3</displayName>
-                    <description>External interrupt configuration register3 (AFIO_EINTSEL3)</description>
+                    <description>External interrupt configuration register3
+                        (AFIO_EINTSEL3)</description>
                     <addressOffset>0x10</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -7787,7 +8830,8 @@
                 <register>
                     <name>EINTSEL4</name>
                     <displayName>EINTSEL4</displayName>
-                    <description>External interrupt configuration register4 (AFIO_EINTSEL4)</description>
+                    <description>External interrupt configuration register4
+                        (AFIO_EINTSEL4)</description>
                     <addressOffset>0x14</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -9397,7 +10441,8 @@
                 <register>
                     <name>TXMID0</name>
                     <displayName>TXMID0</displayName>
-                    <description>CAN Each mailbox contains the sending mailbox identifier register 0</description>
+                    <description>CAN Each mailbox contains the sending mailbox identifier register
+                        0</description>
                     <addressOffset>0x180</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -9438,7 +10483,8 @@
                 <register>
                     <name>TXDLEN0</name>
                     <displayName>TXDLEN0</displayName>
-                    <description>CAN Send the mailbox data length and timestamp register 0</description>
+                    <description>CAN Send the mailbox data length and timestamp register
+                        0</description>
                     <addressOffset>0x184</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -9525,7 +10571,8 @@
                 <register>
                     <name>TXMID1</name>
                     <displayName>TXMID1</displayName>
-                    <description>CAN Each mailbox contains the sending mailbox identifier register 1</description>
+                    <description>CAN Each mailbox contains the sending mailbox identifier register
+                        1</description>
                     <addressOffset>0x190</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -9566,7 +10613,8 @@
                 <register>
                     <name>TXDLEN1</name>
                     <displayName>TXDLEN1</displayName>
-                    <description>CAN Send the mailbox data length and timestamp register 1</description>
+                    <description>CAN Send the mailbox data length and timestamp register
+                        1</description>
                     <addressOffset>0x194</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -9665,7 +10713,8 @@
                 <register>
                     <name>TXMID2</name>
                     <displayName>TXMID2</displayName>
-                    <description>CAN Each mailbox contains the sending mailbox identifier register 2</description>
+                    <description>CAN Each mailbox contains the sending mailbox identifier register
+                        2</description>
                     <addressOffset>0x1A0</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -9706,7 +10755,8 @@
                 <register>
                     <name>TXDLEN2</name>
                     <displayName>TXDLEN2</displayName>
-                    <description>CAN Send the mailbox data length and timestamp register 2</description>
+                    <description>CAN Send the mailbox data length and timestamp register
+                        2</description>
                     <addressOffset>0x1A4</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -9805,7 +10855,8 @@
                 <register>
                     <name>RXMID0</name>
                     <displayName>RXMID0</displayName>
-                    <description>CAN Each mailbox contains the receive mailbox identifier register 0</description>
+                    <description>CAN Each mailbox contains the receive mailbox identifier register
+                        0</description>
                     <addressOffset>0x1B0</addressOffset>
                     <size>0x20</size>
                     <access>read-only</access>
@@ -9840,7 +10891,8 @@
                 <register>
                     <name>RXDLEN0</name>
                     <displayName>RXDLEN0</displayName>
-                    <description>CAN receive the mailbox data length and timestamp register 0</description>
+                    <description>CAN receive the mailbox data length and timestamp register
+                        0</description>
                     <addressOffset>0x1B4</addressOffset>
                     <size>0x20</size>
                     <access>read-only</access>
@@ -9933,7 +10985,8 @@
                 <register>
                     <name>RXMID1</name>
                     <displayName>RXMID1</displayName>
-                    <description>CAN Each mailbox contains the receive mailbox identifier register 1</description>
+                    <description>CAN Each mailbox contains the receive mailbox identifier register
+                        1</description>
                     <addressOffset>0x1C0</addressOffset>
                     <size>0x20</size>
                     <access>read-only</access>
@@ -9968,7 +11021,8 @@
                 <register>
                     <name>RXDLEN1</name>
                     <displayName>RXDLEN1</displayName>
-                    <description>CAN receive the mailbox data length and timestamp register 1</description>
+                    <description>CAN receive the mailbox data length and timestamp register
+                        1</description>
                     <addressOffset>0x1C4</addressOffset>
                     <size>0x20</size>
                     <access>read-only</access>
@@ -16764,7 +17818,8 @@
                         </field>
                         <field>
                             <name>ADDRFLG</name>
-                            <description>Address sent (master mode)/matched (slave mode)</description>
+                            <description>Address sent (master mode)/matched (slave
+                                mode)</description>
                             <bitOffset>1</bitOffset>
                             <bitWidth>1</bitWidth>
                             <access>read-only</access>
@@ -16925,7 +17980,8 @@
                     <fields>
                         <field>
                             <name>CLKS</name>
-                            <description>Clock control register in Fast/Standard mode (Master mode)</description>
+                            <description>Clock control register in Fast/Standard mode (Master
+                                mode)</description>
                             <bitOffset>0</bitOffset>
                             <bitWidth>12</bitWidth>
                         </field>
@@ -16954,7 +18010,8 @@
                     <fields>
                         <field>
                             <name>RISETMAX</name>
-                            <description>Maximum rise time in Fast/Standard mode (Master mode)</description>
+                            <description>Maximum rise time in Fast/Standard mode (Master
+                                mode)</description>
                             <bitOffset>0</bitOffset>
                             <bitWidth>6</bitWidth>
                         </field>
@@ -17655,7 +18712,8 @@
                 <register>
                     <name>TFOIC</name>
                     <displayName>TFOIC</displayName>
-                    <description>Transmission FIFO overflow interruption clear register</description>
+                    <description>Transmission FIFO overflow interruption clear
+                        register</description>
                     <addressOffset>0x4C</addressOffset>
                     <size>0x20</size>
                     <access>read-only</access>
@@ -19025,7 +20083,8 @@
                         </field>
                         <field>
                             <name>CHLEN</name>
-                            <description>Channel length (number of bits per audio channel)</description>
+                            <description>Channel length (number of bits per audio
+                                channel)</description>
                             <bitOffset>0</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
@@ -20924,7 +21983,8 @@
                         </field>
                         <field>
                             <name>WAVENCH1</name>
-                            <description>DAC channel1 noise/triangle wave generation enable</description>
+                            <description>DAC channel1 noise/triangle wave generation
+                                enable</description>
                             <bitOffset>6</bitOffset>
                             <bitWidth>2</bitWidth>
                         </field>
@@ -20966,7 +22026,8 @@
                         </field>
                         <field>
                             <name>WAVENCH2</name>
-                            <description>DAC channel2 noise/triangle wave generation enable</description>
+                            <description>DAC channel2 noise/triangle wave generation
+                                enable</description>
                             <bitOffset>22</bitOffset>
                             <bitWidth>2</bitWidth>
                         </field>
@@ -21010,7 +22071,8 @@
                 <register>
                     <name>DH12R1</name>
                     <displayName>DH12R1</displayName>
-                    <description>DAC channel1 12-bit right-aligned data holding register(DAC_DH12R1)</description>
+                    <description>DAC channel1 12-bit right-aligned data holding
+                        register(DAC_DH12R1)</description>
                     <addressOffset>0x8</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -21027,7 +22089,8 @@
                 <register>
                     <name>DH12L1</name>
                     <displayName>DH12L1</displayName>
-                    <description>DAC channel1 12-bit left aligned data holding register (DAC_DH12L1)</description>
+                    <description>DAC channel1 12-bit left aligned data holding register
+                        (DAC_DH12L1)</description>
                     <addressOffset>0xC</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -21044,7 +22107,8 @@
                 <register>
                     <name>DH8R1</name>
                     <displayName>DH8R1</displayName>
-                    <description>DAC channel1 8-bit right aligned data holding register (DAC_DH8R1)</description>
+                    <description>DAC channel1 8-bit right aligned data holding register
+                        (DAC_DH8R1)</description>
                     <addressOffset>0x10</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -21061,7 +22125,8 @@
                 <register>
                     <name>DH12R2</name>
                     <displayName>DH12R2</displayName>
-                    <description>DAC channel1 12-bit right-aligned data holding register(DAC_DH12R2)</description>
+                    <description>DAC channel1 12-bit right-aligned data holding
+                        register(DAC_DH12R2)</description>
 
 
                     <addressOffset>0x14</addressOffset>
@@ -21080,7 +22145,8 @@
                 <register>
                     <name>DH12L2</name>
                     <displayName>DH12L2</displayName>
-                    <description>DAC channel1 12-bit left aligned data holding register (DAC_DH12L2)</description>
+                    <description>DAC channel1 12-bit left aligned data holding register
+                        (DAC_DH12L2)</description>
 
 
                     <addressOffset>0x18</addressOffset>
@@ -21099,7 +22165,8 @@
                 <register>
                     <name>DH8R2</name>
                     <displayName>DH8R2</displayName>
-                    <description>DAC channel1 8-bit right aligned data holding register (DAC_DH8R1)</description>
+                    <description>DAC channel1 8-bit right aligned data holding register
+                        (DAC_DH8R1)</description>
 
 
                     <addressOffset>0x1C</addressOffset>
@@ -21118,7 +22185,8 @@
                 <register>
                     <name>DH12RDUAL</name>
                     <displayName>DH12RDUAL</displayName>
-                    <description>Dual DAC 12-bit right-aligned data holding register (DAC_DH12RDUAL), Bits 31:28 Reserved, Bits 15:12 Reserved</description>
+                    <description>Dual DAC 12-bit right-aligned data holding register
+                        (DAC_DH12RDUAL), Bits 31:28 Reserved, Bits 15:12 Reserved</description>
                     <addressOffset>0x20</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -21141,7 +22209,8 @@
                 <register>
                     <name>DH12LDUAL</name>
                     <displayName>DH12LDUAL</displayName>
-                    <description>DUAL DAC 12-bit left aligned data holding register (DAC_DH12LDUAL), Bits 19:16 Reserved, Bits 3:0 Reserved</description>
+                    <description>DUAL DAC 12-bit left aligned data holding register (DAC_DH12LDUAL),
+                        Bits 19:16 Reserved, Bits 3:0 Reserved</description>
                     <addressOffset>0x24</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -21164,7 +22233,8 @@
                 <register>
                     <name>DH8RDUAL</name>
                     <displayName>DH8RDUAL</displayName>
-                    <description>DUAL DAC 8-bit right aligned data holding register (DAC_DH8RDUAL), Bits 31:16 Reserved</description>
+                    <description>DUAL DAC 8-bit right aligned data holding register (DAC_DH8RDUAL),
+                        Bits 31:16 Reserved</description>
                     <addressOffset>0x28</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -22147,7 +23217,8 @@
                 <register>
                     <name>FIFOCNT</name>
                     <displayName>FIFOCNT</displayName>
-                    <description>Bits 23:0 = FIFOCOUNT: Remaining number of words to be written to or read from the FIFO</description>
+                    <description>Bits 23:0 = FIFOCOUNT: Remaining number of words to be written to
+                        or read from the FIFO</description>
                     <addressOffset>0x48</addressOffset>
                     <size>0x20</size>
                     <access>read-only</access>
@@ -24714,7 +25785,8 @@
                         </field>
                         <field>
                             <name>PMAOUIEN</name>
-                            <description>Packet memory area over / underrun interrupt mask</description>
+                            <description>Packet memory area over / underrun interrupt
+                                mask</description>
                             <bitOffset>14</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>

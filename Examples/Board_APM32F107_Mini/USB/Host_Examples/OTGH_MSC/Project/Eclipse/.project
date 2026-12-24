@@ -250,6 +250,11 @@
 			<locationURI>PARENT-7-PROJECT_LOC/Libraries/APM32F10x_StdPeriphDriver/src/apm32f10x_wwdt.c</locationURI>
 		</link>
 		<link>
+			<name>Libraries/CMSIS/startup_apm32f105xc.S</name>
+			<type>1</type>
+			<locationURI>PARENT-7-PROJECT_LOC/Libraries/Device/Geehy/APM32F10x/Source/gcc/startup_apm32f105xc.S</locationURI>
+		</link>
+		<link>
 			<name>Libraries/CMSIS/startup_apm32f107xc.S</name>
 			<type>1</type>
 			<locationURI>PARENT-7-PROJECT_LOC/Libraries/Device/Geehy/APM32F10x/Source/gcc/startup_apm32f107xc.S</locationURI>

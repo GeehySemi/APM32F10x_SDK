@@ -29,9 +29,9 @@ ENTRY(Reset_Handler)
 
 /* Flash Configuration*/
 /* Flash Base Address */
-_rom_base = 0x8000000;
+_rom_base = 0x08004000;
 /*Flash Size (in Bytes) */
-_rom_size = 0x0080000;
+_rom_size = 0x00002000;
 
 /* Embedded RAM Configuration */
 /* RAM Base Address           */

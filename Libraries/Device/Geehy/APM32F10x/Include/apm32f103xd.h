@@ -329,10 +329,11 @@ typedef struct
             __IOM uint32_t FMCEN           : 1;
             __IOM uint32_t RESERVED        : 1;
             __IOM uint32_t CRCEN           : 1;
+            __IOM uint32_t RESERVED1       : 1;
             __IOM uint32_t EMMCEN          : 1;
-            __IM  uint32_t RESERVED1       : 2;
+            __IM  uint32_t RESERVED2       : 1;
             __IOM uint32_t SDIOEN          : 1;
-            __IM  uint32_t RESERVED2       : 21;
+            __IM  uint32_t RESERVED3       : 21;
         } AHBCLKEN_B;
     } ;
 
@@ -5400,7 +5401,8 @@ typedef struct
             __IOM uint32_t TMR5_STS        : 1;
             __IOM uint32_t TMR6_STS        : 1;
             __IOM uint32_t TMR7_STS        : 1;
-            __IM  uint32_t RESERVED3       : 11;
+            __IOM uint32_t CAN2_STS        : 1;
+            __IM  uint32_t RESERVED3       : 10;
         } CFG_B;
     };
 } DBGMCU_T;

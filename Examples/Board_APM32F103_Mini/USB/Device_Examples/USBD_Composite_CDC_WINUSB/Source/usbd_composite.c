@@ -53,7 +53,6 @@ USBD_CLASS_T USBD_COMPOSITE_CLASS =
 {
     /* Class handler */
     "Class Composite",
-    NULL,
     USBD_Composite_ClassInitHandler,
     USBD_Composite_ClassDeInitHandler,
     USBD_Composite_SOFHandler,
@@ -210,23 +209,15 @@ static USBD_DESC_INFO_T USBD_Composite_WinUsbPropertyDescHandler(uint8_t usbSpee
 USBD_STA_T USBD_Composite_Init(USBD_INFO_T* usbInfo, void* itf1, void* itf2)
 {
     USBD_STA_T usbStatus = USBD_OK;
-
     USBD_COMPOSITE_INFO_T* usbDevComposite;
-
-    /* Link class data */
-    usbInfo->devClass[usbInfo->classID]->classData = (USBD_COMPOSITE_INFO_T*)malloc(sizeof(USBD_COMPOSITE_INFO_T));
-    usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
-    memset(usbDevComposite, 0, sizeof(USBD_COMPOSITE_INFO_T));
-
-    USBD_USR_Debug("USBD_COMPOSITE_INFO_T size %d\r\n", sizeof(USBD_COMPOSITE_INFO_T));
-
+    usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClassData[usbInfo->classID];
     if (usbDevComposite == NULL)
     {
         USBD_USR_LOG("usbDevComposite is NULL");
         return USBD_FAIL;
     }
-
-    if((USBD_CDC_INTERFACE_T*)itf1 == NULL)
+    memset(usbDevComposite, 0, sizeof(USBD_COMPOSITE_INFO_T));
+    if ((USBD_CDC_INTERFACE_T*)itf1 == NULL)
     {
         USBD_USR_LOG("itf1 is NULL");
         return USBD_FAIL;
@@ -235,8 +226,7 @@ USBD_STA_T USBD_Composite_Init(USBD_INFO_T* usbInfo, void* itf1, void* itf2)
     {
         USBD_Composite_RegisterCDCItf(usbInfo, (USBD_CDC_INTERFACE_T*)itf1);
     }
-
-    if((USBD_WINUSB_INTERFACE_T*)itf2 == NULL)
+    if ((USBD_WINUSB_INTERFACE_T*)itf2 == NULL)
     {
         USBD_USR_LOG("itf2 is NULL");
         return USBD_FAIL;
@@ -245,7 +235,6 @@ USBD_STA_T USBD_Composite_Init(USBD_INFO_T* usbInfo, void* itf1, void* itf2)
     {
         USBD_Composite_RegisterWINUSBItf(usbInfo, (USBD_WINUSB_INTERFACE_T*)itf2);
     }
-
     return usbStatus;
 }
 
@@ -258,26 +247,8 @@ USBD_STA_T USBD_Composite_Init(USBD_INFO_T* usbInfo, void* itf1, void* itf2)
  */
 USBD_STA_T USBD_Composite_Deinit(USBD_INFO_T* usbInfo)
 {
-    USBD_STA_T usbStatus = USBD_OK;
-    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
-
-    if (usbInfo->devClass[usbInfo->classID]->classData != NULL)
-    {
-        if(((USBD_CDC_INTERFACE_T *)usbDevComposite->cdcInfo.pUserData)->ItfDeInit != NULL)
-        {
-            ((USBD_CDC_INTERFACE_T *)usbDevComposite->cdcInfo.pUserData)->ItfDeInit();
-        }
-
-        if(((USBD_WINUSB_INTERFACE_T *)usbDevComposite->winusbInfo.pUserData)->ItfDeInit != NULL)
-        {
-            ((USBD_WINUSB_INTERFACE_T *)usbDevComposite->winusbInfo.pUserData)->ItfDeInit();
-        }
-
-        free(usbInfo->devClass[usbInfo->classID]->classData);
-        usbInfo->devClass[usbInfo->classID]->classData = 0;
-    }
-
-    return usbStatus;
+    UNUSED(usbInfo);
+    return USBD_OK;
 }
 
 /*!
@@ -295,7 +266,7 @@ static USBD_STA_T USBD_Composite_ClassInitHandler(USBD_INFO_T* usbInfo, uint8_t 
 
     UNUSED(cfgIndex);
 
-    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     if (usbDevComposite == NULL)
     {
@@ -427,28 +398,31 @@ static USBD_STA_T USBD_Composite_ClassInitHandler(USBD_INFO_T* usbInfo, uint8_t 
 static USBD_STA_T USBD_Composite_ClassDeInitHandler(USBD_INFO_T* usbInfo, uint8_t cfgIndex)
 {
     USBD_STA_T usbStatus = USBD_OK;
-    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
-
+    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClassData[usbInfo->classID];
     UNUSED(cfgIndex);
-
-    /* Close CDC EP */
+    if (usbDevComposite == NULL)
+    {
+        return USBD_OK;
+    }
+    if (((USBD_CDC_INTERFACE_T *)usbDevComposite->cdcInfo.pUserData)->ItfDeInit != NULL)
+    {
+        ((USBD_CDC_INTERFACE_T *)usbDevComposite->cdcInfo.pUserData)->ItfDeInit();
+    }
+    if (((USBD_WINUSB_INTERFACE_T *)usbDevComposite->winusbInfo.pUserData)->ItfDeInit != NULL)
+    {
+        ((USBD_WINUSB_INTERFACE_T *)usbDevComposite->winusbInfo.pUserData)->ItfDeInit();
+    }
     USBD_EP_CloseCallback(usbInfo, usbDevComposite->cdcInfo.epOutAddr);
     usbInfo->devEpOut[usbDevComposite->cdcInfo.epOutAddr & 0x0F].useStatus = DISABLE;
-
     USBD_EP_CloseCallback(usbInfo, usbDevComposite->cdcInfo.epInAddr);
     usbInfo->devEpIn[usbDevComposite->cdcInfo.epInAddr & 0x0F].useStatus = DISABLE;
-
     USBD_EP_CloseCallback(usbInfo, usbDevComposite->cdcInfo.epCmdAddr);
     usbInfo->devEpIn[usbDevComposite->cdcInfo.epCmdAddr & 0x0F].useStatus = DISABLE;
     usbInfo->devEpIn[usbDevComposite->cdcInfo.epCmdAddr & 0x0F].interval = 0;
-
-    /* Close WINUSB EP */
     USBD_EP_CloseCallback(usbInfo, usbDevComposite->winusbInfo.epOutAddr);
     usbInfo->devEpOut[usbDevComposite->winusbInfo.epOutAddr & 0x0F].useStatus = DISABLE;
-
     USBD_EP_CloseCallback(usbInfo, usbDevComposite->winusbInfo.epInAddr);
     usbInfo->devEpIn[usbDevComposite->winusbInfo.epInAddr & 0x0F].useStatus = DISABLE;
-
     return usbStatus;
 }
 
@@ -504,7 +478,7 @@ static USBD_STA_T USBD_Composite_CDC_CtrlReceiveData(USBD_INFO_T* usbInfo, uint8
 static USBD_STA_T USBD_Composite_SetupHandler(USBD_INFO_T* usbInfo, USBD_REQ_SETUP_T* req)
 {
     USBD_STA_T  usbStatus = USBD_OK;
-    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     uint8_t request;
     uint8_t reqType;
@@ -661,7 +635,7 @@ static USBD_STA_T USBD_Composite_SetupHandler(USBD_INFO_T* usbInfo, USBD_REQ_SET
 static USBD_STA_T USBD_Composite_RxEP0Handler(USBD_INFO_T* usbInfo)
 {
     USBD_STA_T  usbStatus = USBD_OK;
-    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     if (usbDevComposite == NULL)
     {
@@ -694,7 +668,7 @@ static USBD_STA_T USBD_Composite_RxEP0Handler(USBD_INFO_T* usbInfo)
 static USBD_STA_T USBD_Composite_DataInHandler(USBD_INFO_T* usbInfo, uint8_t epNum)
 {
     USBD_STA_T  usbStatus = USBD_OK;
-    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
 #if defined(USE_DAL_DRIVER)
     PCD_HandleTypeDef* usbdh = (PCD_HandleTypeDef *)usbInfo->dataPoint;
@@ -782,7 +756,7 @@ static USBD_STA_T USBD_Composite_DataInHandler(USBD_INFO_T* usbInfo, uint8_t epN
 static USBD_STA_T USBD_Composite_DataOutHandler(USBD_INFO_T* usbInfo, uint8_t epNum)
 {
     USBD_STA_T  usbStatus = USBD_OK;
-    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     if (usbDevComposite == NULL)
     {
@@ -821,7 +795,7 @@ static USBD_STA_T USBD_Composite_DataOutHandler(USBD_INFO_T* usbInfo, uint8_t ep
 uint8_t USBD_Composite_RegisterCDCItf(USBD_INFO_T* usbInfo, USBD_CDC_INTERFACE_T* itf)
 {
     USBD_STA_T usbStatus = USBD_FAIL;
-    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     if (itf != NULL)
     {
@@ -846,7 +820,7 @@ uint8_t USBD_Composite_RegisterCDCItf(USBD_INFO_T* usbInfo, USBD_CDC_INTERFACE_T
 USBD_STA_T USBD_Composite_CDC_ConfigTxBuffer(USBD_INFO_T* usbInfo, uint8_t *buffer, uint32_t length)
 {
     USBD_STA_T  usbStatus = USBD_OK;
-    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     if (usbDevComposite == NULL)
     {
@@ -871,7 +845,7 @@ USBD_STA_T USBD_Composite_CDC_ConfigTxBuffer(USBD_INFO_T* usbInfo, uint8_t *buff
 USBD_STA_T USBD_Composite_CDC_ConfigRxBuffer(USBD_INFO_T* usbInfo, uint8_t *buffer)
 {
     USBD_STA_T  usbStatus = USBD_OK;
-    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     if (usbDevComposite == NULL)
     {
@@ -893,7 +867,7 @@ USBD_STA_T USBD_Composite_CDC_ConfigRxBuffer(USBD_INFO_T* usbInfo, uint8_t *buff
 USBD_STA_T USBD_Composite_CDC_TxPacket(USBD_INFO_T* usbInfo)
 {
     USBD_STA_T usbStatus = USBD_BUSY;
-    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     if (usbDevComposite == NULL)
     {
@@ -924,7 +898,7 @@ USBD_STA_T USBD_Composite_CDC_TxPacket(USBD_INFO_T* usbInfo)
 USBD_STA_T USBD_Composite_CDC_RxPacket(USBD_INFO_T* usbInfo)
 {
     USBD_STA_T usbStatus = USBD_BUSY;
-    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     if (usbDevComposite == NULL)
     {
@@ -982,7 +956,7 @@ uint8_t USBD_Composite_CDC_ReadInterval(USBD_INFO_T* usbInfo)
 uint8_t USBD_Composite_RegisterWINUSBItf(USBD_INFO_T* usbInfo, USBD_WINUSB_INTERFACE_T* itf)
 {
     USBD_STA_T usbStatus = USBD_FAIL;
-    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     if (itf != NULL)
     {
@@ -1007,7 +981,7 @@ uint8_t USBD_Composite_RegisterWINUSBItf(USBD_INFO_T* usbInfo, USBD_WINUSB_INTER
 USBD_STA_T USBD_Composite_WINUSB_ConfigTxBuffer(USBD_INFO_T* usbInfo, uint8_t *buffer, uint32_t length)
 {
     USBD_STA_T  usbStatus = USBD_OK;
-    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClassData[usbInfo->classID];
     
     if (usbDevComposite == NULL)
     {
@@ -1032,7 +1006,7 @@ USBD_STA_T USBD_Composite_WINUSB_ConfigTxBuffer(USBD_INFO_T* usbInfo, uint8_t *b
 USBD_STA_T USBD_Composite_WINUSB_ConfigRxBuffer(USBD_INFO_T* usbInfo, uint8_t *buffer)
 {
     USBD_STA_T  usbStatus = USBD_OK;
-    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClassData[usbInfo->classID];
     
     if (usbDevComposite == NULL)
     {
@@ -1054,7 +1028,7 @@ USBD_STA_T USBD_Composite_WINUSB_ConfigRxBuffer(USBD_INFO_T* usbInfo, uint8_t *b
 USBD_STA_T USBD_Composite_WINUSB_TxPacket(USBD_INFO_T* usbInfo)
 {
     USBD_STA_T usbStatus = USBD_BUSY;
-    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClassData[usbInfo->classID];
     
     if (usbDevComposite == NULL)
     {
@@ -1085,7 +1059,7 @@ USBD_STA_T USBD_Composite_WINUSB_TxPacket(USBD_INFO_T* usbInfo)
 USBD_STA_T USBD_Composite_WINUSB_RxPacket(USBD_INFO_T* usbInfo)
 {
     USBD_STA_T usbStatus = USBD_BUSY;
-    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_COMPOSITE_INFO_T* usbDevComposite = (USBD_COMPOSITE_INFO_T*)usbInfo->devClassData[usbInfo->classID];
     
     if (usbDevComposite == NULL)
     {

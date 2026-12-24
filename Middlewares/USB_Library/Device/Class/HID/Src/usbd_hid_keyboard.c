@@ -63,7 +63,6 @@ USBD_CLASS_T USBD_HID_CLASS =
 {
     /* Class handler */
     "Class HID",
-    NULL,
     USBD_HID_ClassInitHandler,
     USBD_HID_ClassDeInitHandler,
     USBD_HID_SOFHandler,
@@ -164,22 +163,18 @@ static USBD_STA_T USBD_HID_ClassInitHandler(USBD_INFO_T* usbInfo, uint8_t cfgInd
 {
     USBD_STA_T usbStatus = USBD_OK;
 
-    USBD_HID_INFO_T* usbDevHID;
+    /* Link class data */
+    USBD_HID_INFO_T* usbDevHID = (USBD_HID_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     UNUSED(cfgIndex);
-
-    /* Link class data */
-    usbInfo->devClass[usbInfo->classID]->classData = (USBD_HID_INFO_T*)malloc(sizeof(USBD_HID_INFO_T));
-    usbDevHID = (USBD_HID_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
-    memset(usbDevHID, 0, sizeof(USBD_HID_INFO_T));
-
-    USBD_USR_Debug("USBD_HID_INFO_T size %d\r\n", sizeof(USBD_HID_INFO_T));
 
     if (usbDevHID == NULL)
     {
         USBD_USR_LOG("usbDevHID is NULL");
         return USBD_FAIL;
     }
+
+    memset(usbDevHID, 0, sizeof(USBD_HID_INFO_T));
 
     usbDevHID->epInAddr = USBD_HID_IN_EP_ADDR;
 
@@ -213,7 +208,7 @@ static USBD_STA_T USBD_HID_ClassInitHandler(USBD_INFO_T* usbInfo, uint8_t cfgInd
 static USBD_STA_T USBD_HID_ClassDeInitHandler(USBD_INFO_T* usbInfo, uint8_t cfgIndex)
 {
     USBD_STA_T usbStatus = USBD_OK;
-    USBD_HID_INFO_T* usbDevHID = (USBD_HID_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_HID_INFO_T* usbDevHID = (USBD_HID_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     UNUSED(cfgIndex);
 
@@ -227,12 +222,6 @@ static USBD_STA_T USBD_HID_ClassDeInitHandler(USBD_INFO_T* usbInfo, uint8_t cfgI
     USBD_EP_CloseCallback(usbInfo, usbDevHID->epInAddr);
     usbInfo->devEpIn[usbDevHID->epInAddr & 0x0F].interval = 0;
     usbInfo->devEpIn[usbDevHID->epInAddr & 0x0F].useStatus = DISABLE;
-
-    if (usbInfo->devClass[usbInfo->classID]->classData != NULL)
-    {
-        free(usbInfo->devClass[usbInfo->classID]->classData);
-        usbInfo->devClass[usbInfo->classID]->classData = 0;
-    }
 
     return usbStatus;
 }
@@ -265,7 +254,7 @@ static USBD_STA_T USBD_HID_SOFHandler(USBD_INFO_T* usbInfo)
 static USBD_STA_T USBD_HID_SetupHandler(USBD_INFO_T* usbInfo, USBD_REQ_SETUP_T* req)
 {
     USBD_STA_T  usbStatus = USBD_OK;
-    USBD_HID_INFO_T* usbDevHID = (USBD_HID_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_HID_INFO_T* usbDevHID = (USBD_HID_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     USBD_DESC_INFO_T descInfo;
     uint8_t request;
@@ -415,7 +404,7 @@ static USBD_STA_T USBD_HID_SetupHandler(USBD_INFO_T* usbInfo, USBD_REQ_SETUP_T* 
 static USBD_STA_T USBD_HID_DataInHandler(USBD_INFO_T* usbInfo, uint8_t epNum)
 {
     USBD_STA_T  usbStatus = USBD_OK;
-    USBD_HID_INFO_T* usbDevHID = (USBD_HID_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_HID_INFO_T* usbDevHID = (USBD_HID_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     UNUSED(epNum);
 
@@ -481,7 +470,7 @@ static USBD_DESC_INFO_T USBD_HID_DescHandler(uint8_t usbSpeed)
 USBD_STA_T USBD_HID_TxReport(USBD_INFO_T* usbInfo, uint8_t* report, uint16_t length)
 {
     USBD_STA_T  usbStatus = USBD_OK;
-    USBD_HID_INFO_T* usbDevHID = (USBD_HID_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_HID_INFO_T* usbDevHID = (USBD_HID_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     if (usbDevHID == NULL)
     {

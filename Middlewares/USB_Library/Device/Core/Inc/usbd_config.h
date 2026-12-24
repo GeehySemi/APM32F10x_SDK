@@ -43,7 +43,7 @@
   @{
 */
 
-/*!< [31:16] USB Device Library main version V1.1.9 */
+/*!< [31:16] USB Device Library main version V1.2.0 */
 #define __USB_DEVICE_VERSION_MAIN   (0x01) /*!< [31:24] main version */
 #define __USB_DEVICE_VERSION_SUB1   (0x01) /*!< [23:16] sub1 version */
 #define __USB_DEVICE_VERSION_SUB2   (0x09) /*!< [15:8]  sub2 version */
@@ -374,7 +374,6 @@ typedef struct
 {
     /* Class handler */
     const char*          className;
-    void*                classData;
     USBD_STA_T(*ClassInitHandler)(struct _USBD_INFO_T* usbInfo, uint8_t cfgIndex);
     USBD_STA_T(*ClassDeInitHandler)(struct _USBD_INFO_T* usbInfo, uint8_t cfgIndex);
     USBD_STA_T(*ClassSofHandler)(struct _USBD_INFO_T* usbInfo);
@@ -405,7 +404,7 @@ typedef struct _USBD_INFO_T
 
     USBD_DESC_T*            devDesc;
     USBD_CLASS_T*           devClass[USBD_SUP_CLASS_MAX_NUM];
-
+    void*                   devClassData[USBD_SUP_CLASS_MAX_NUM];
     void*                   devClassUserData[USBD_SUP_CLASS_MAX_NUM];
     uint32_t                classID;
     uint32_t                classNum;

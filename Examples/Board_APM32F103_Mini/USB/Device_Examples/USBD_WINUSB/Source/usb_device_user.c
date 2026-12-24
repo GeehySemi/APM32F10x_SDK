@@ -38,6 +38,7 @@
 
 /* Private variables ******************************************************/
 USBD_INFO_T gUsbDeviceFS;
+USBD_WINUSB_INFO_T gUsbDevWinusb;
 
 USBD_APP_STA_T gUsbDevAppStatus = USBD_APP_IDLE;
 
@@ -129,10 +130,9 @@ static void USB_DevUserHandler(USBD_INFO_T* usbInfo, uint8_t userStatus)
 void USB_DeviceInit(void)
 {
     /* USB CDC register interface handler */
+    USBD_Init(&gUsbDeviceFS, USBD_SPEED_FS, &USBD_DESC_FS, USB_DevUserHandler);
+    USBD_RegisterClass(&gUsbDeviceFS, &USBD_WINUSB_CLASS, &gUsbDevWinusb);
     USBD_WINUSB_RegisterItf(&gUsbDeviceFS, &USBD_WINUSB_INTERFACE_FS);
-    
-    /* USB device and class init */
-    USBD_Init(&gUsbDeviceFS, USBD_SPEED_FS, &USBD_DESC_FS, &USBD_WINUSB_CLASS, USB_DevUserHandler);
 }
 
 /*!

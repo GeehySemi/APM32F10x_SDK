@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Release Notes for APM32F10x StdPeriphDriver</title>
+    <style>
+        body { font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; background: #fff; color: #333; margin: 20px; }
+        h1 { font-size: 24px; color: #03234c; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        h2 { font-size: 18px; color: #03234c; margin-top: 20px; }
+        .collapse { margin-bottom: 10px; }
+        .collapse input[type=checkbox] { display: none; }
+        .collapse label { cursor: pointer; color: #2cd1a2; font-weight: bold; display: block; background: #f5f5f5; padding: 10px; border: 1px solid #ddd; border-radius: 4px; }
+        .collapse label:hover { background: #e8e8e8; }
+        .collapse input[type=checkbox]:checked + label { background: #03234c; color: #fff; border-color: #03234c; }
+        .collapse .content { display: none; padding: 15px; border: 1px solid #ddd; border-top: none; border-radius: 0 0 4px 4px; }
+        .collapse input[type=checkbox]:checked ~ .content { display: block; }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 5px; }
+        .header-title { text-align: center; margin-bottom: 30px; }
+        mark { background: #A6FFE6; color: #03234c; padding: 0.2em; }
+    </style>
+</head>
+<body>
+
+<div class="header-title">
+    <h1>Release Notes for <mark>&nbsp;APM32F10x StdPeriphDriver&nbsp;</mark></h1>
+</div>
+
+<h1 id="update-history">Update History</h1>
+
+<!-- V1.0.5 / 09-November-2026 -->
+<div class="collapse">
+    <input type="checkbox" id="collapse-v105">
+    <label for="collapse-v105">V1.0.5 / 09-November-2026</label>
+    <div class="content">
+        <h2>DBGMCU</h2>
+        <ul>
+            <li>Remove DBGMCU_TMR9_STOP to DBGMCU_TMR17_STOP. These timers are not present on APM32F10x, and DBGMCU_CFG[31:22] is reserved.</li>
+            <li>Split the debug-stop bit masks by device, according to DBGMCU_CFG:
+                <ul>
+                    <li>APM32F105/APM32F107: DBGMCU_TMR5_STOP = bit17, DBGMCU_TMR6_STOP = bit18, DBGMCU_TMR7_STOP = bit19, DBGMCU_CAN2_STOP = bit21. Bit20 is reserved. DBGMCU_TMR8_STOP is not defined.</li>
+                    <li>APM32F103xC/xD/xE: DBGMCU_TMR8_STOP = bit17, DBGMCU_TMR5_STOP = bit18, DBGMCU_TMR6_STOP = bit19, DBGMCU_TMR7_STOP = bit20, DBGMCU_CAN2_STOP = bit21.</li>
+                    <li>APM32F103x4/x6/x8/xB: only DBGMCU_CAN2_STOP = bit21. Bits [20:17] are reserved, so TMR5/TMR6/TMR7/TMR8 stop macros are not defined.</li>
+                </ul>
+            </li>
+        </ul>
+        <h2>RCM</h2>
+        <ul>
+            <li>RCM_ReadSYSCLKFreq() now reads RCM_CFG.SCLKSELSTS (bits [3:2], the clock actually in use) instead of RCM_CFG.SCLKSEL (bits [1:0], the clock requested by software).</li>
+            <li>Add RCM_SDRAM_DIV_T and RCM_ConfigSDRAMCLK() for APM32F103 devices other than APM32F105/APM32F107. The value is written to RCM_CFG.SDRAMPSC (bits [29:28]): 0 = DMC clock, 1 = DMC clock / 2, 2 = DMC clock / 4. SDRAM clock must not exceed 50 MHz.</li>
+            <li>Change the parameter type of RCM_ConfigI2S3CLK() from RCM_I2S2CLK_T to RCM_I2S3CLK_T.</li>
+            <li>Limit the Ethernet MAC clock comments to APM32F107. APM32F105 has no Ethernet unit.</li>
+        </ul>
+    </div>
+</div>
+
+<!-- V1.0.4 / 01-December-2022 -->
+<div class="collapse">
+    <input type="checkbox" id="collapse-v104">
+    <label for="collapse-v104">V1.0.4 / 01-December-2022</label>
+    <div class="content">
+        <ul>
+            <li>First Release version of APM32F10x StdPeriphDriver.</li>
+        </ul>
+    </div>
+</div>
+
+</body>
+</html>

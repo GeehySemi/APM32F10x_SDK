@@ -3,9 +3,9 @@
  *
  * @brief       Main program body
  *
- * @version     V1.0.0
+ * @version     V1.0.1
  *
- * @date        2022-12-01
+ * @date        2026-11-12
  *
  * @attention
  *
@@ -44,7 +44,12 @@
 #define Smartcard_T0_Protocol       0x00    /* T0 PROTOCOL */
 #define Smartcard_Setup_Lenght      20
 #define Smartcard_Hist_Lenght       20
-#define Smartcard_Receive_Timeout   0x4000  /* direction to reader */
+#define SMARTCARD_RST_LOW_MS        12
+#define SMARTCARD_BYTE_TIMEOUT_MS   50
+
+#define SC_USART                    USART3
+#define SC_RST_PORT                 GPIOB
+#define SC_RST_PIN                  GPIO_PIN_11
 
 /**@} end of group USART_Smartcard_Macros */
 
@@ -57,12 +62,12 @@
  */
 typedef  struct
 {
-  uint8_t TS;                           /* Bit Convention */
-  uint8_t T0;                           /* High Nibble = N. of setup byte; low nibble = N. of historical byte */
-  uint8_t T[Smartcard_Setup_Lenght];    /* Setup array */
-  uint8_t H[Smartcard_Hist_Lenght];     /* Historical array */
-  uint8_t Tlenght;                      /* Setup array dimension */
-  uint8_t Hlenght;                      /* Historical array dimension */
+    uint8_t TS;                           /* Bit Convention */
+    uint8_t T0;                           /* High Nibble = N. of setup byte; low nibble = N. of historical byte */
+    uint8_t T[Smartcard_Setup_Lenght];    /* Setup array */
+    uint8_t H[Smartcard_Hist_Lenght];     /* Historical array */
+    uint8_t Tlenght;                      /* Setup array dimension */
+    uint8_t Hlenght;                      /* Historical array dimension */
 } Smartcard_ATR_T;
 
 /**@} end of group USART_Smartcard_Structures */
@@ -73,7 +78,7 @@ typedef  struct
 
 Smartcard_ATR_T  Smartcard_A2RStruct;
 
-__IO uint8_t ReceivedBuffer[50]=
+__IO uint8_t ReceivedBuffer[50] =
 {
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -114,9 +119,8 @@ int main(void)
         - One Stop Bit
         - No parity
         - Hardware flow control disabled (RTS and CTS signals)
-        - Receive and transmit enabled
+        - Transmit enabled
     */
-
     USART_ConfigStruct.baudRate = 115200;
     USART_ConfigStruct.hardwareFlow = USART_HARDWARE_FLOW_NONE;
     USART_ConfigStruct.mode = USART_MODE_TX;
@@ -132,7 +136,6 @@ int main(void)
     SysTick_Config(SystemCoreClock / 1000);
 
     printf("\r\nThis example provides a basic communication USART3 Smartcard mode.\r\n");
-    printf(">> SystemCoreClock: %d\r\n",(unsigned int)SystemCoreClock);
 
     if (SmartcardTest() == SUCCESS)
     {
@@ -148,7 +151,6 @@ int main(void)
     while (1)
     {
         Delay();
-
         BOARD_LEDToggle(LED2);
     }
 }
@@ -169,69 +171,6 @@ void Delay(void)
 }
 
 /*!
- * @brief       Test the inserted card is ISO7816-3 T=0
- *
- * @param       None
- *
- * @retval      None
- *
- * @note
- */
-uint32_t SmartcardTest(void)
-{
-    uint32_t Counter = 0;
-
-    /* Set Smartcard Reset Pin to Low */
-    GPIO_ResetBit(GPIOB, GPIO_PIN_11);
-
-    /* Set Smartcard Reset Pin to High */
-    GPIO_SetBit(GPIOB, GPIO_PIN_11);
-
-    /* Read Smartcard ATR response */
-    for (uint16_t i = 0; i < 40; i++, Counter = 0)
-    {
-        while ((USART_ReadStatusFlag(USART3, USART_FLAG_RXBNE) == RESET) \
-               && (Counter != Smartcard_Receive_Timeout))
-        {
-            Counter++;
-        }
-
-        if (Counter != Smartcard_Receive_Timeout)
-        {
-            ReceivedBuffer[i] = USART_RxData(USART3);
-        }
-    }
-
-    Counter =0;
-
-    for (uint16_t i = 0; i < 40; i++)
-    {
-        if ( ReceivedBuffer[i] == 0)
-        {
-            Counter ++;
-        }
-    }
-
-    if (Counter == 40)
-    {
-        /* The data received by the Smartcard is abnormal */
-        return ERROR;
-    }
-
-    /* Decode ATR, Test if the inserted card is ISO7816-3 T=0 compatible */
-    if (Smartcard_decode_Answer2reset(ReceivedBuffer) == 0)
-    {
-        /* Inserted card is ISO7816-3 T=0 compatible */
-        return SUCCESS;
-    }
-    else
-    {
-        /* Inserted Smartcard is not ISO7816-3 T=0 compatible */
-        return ERROR;
-    }
-}
-
-/*!
  * @brief       USART3 Smartcard mode initializes functions
  *
  * @param       None
@@ -245,59 +184,38 @@ void SmartcardInit(void)
     USART_Config_T USART_ConfigStruct;
     USART_ClockConfig_T USART_ClockConfigStruct;
 
-    /* System Clocks Configuration */
     RCM_EnableAPB2PeriphClock(RCM_APB2_PERIPH_GPIOB | RCM_APB2_PERIPH_AFIO);
-
-    /* Enable SC_USART clocks */
     RCM_EnableAPB1PeriphClock(RCM_APB1_PERIPH_USART3);
 
-    /* Configure the GPIO ports */
-    /* USART3 GPIO Configuration
-       PB10 (USART3_TX) ---> Smartcard Tx Pin
-       PB11 (Pin)       ---> Smartcard Reset Pin
-       PB12 (USART3_CK) ---> Smartcard CK Pin
+    /*
+       PB10 (USART3_TX, AF_OD) ---> Smartcard IO (C7), external pull-up recommended
+       PB11 (GPIO PP)          ---> Smartcard RST (C2)
+       PB12 (USART3_CK, AF_PP) ---> Smartcard CK (C3)
+       SCEN connects RX to the TX pad; do not configure USART3_RX.
     */
 
-    /* Configure Smartcard USART (USART3) CK as alternate function push-pull */
+    /* CK */
     GPIO_ConfigStruct.pin = GPIO_PIN_12;
     GPIO_ConfigStruct.speed = GPIO_SPEED_50MHz;
     GPIO_ConfigStruct.mode = GPIO_MODE_AF_PP;
     GPIO_Config(GPIOB, &GPIO_ConfigStruct);
 
-    /* Configure Smartcard USART (USART3) Tx as alternate function open-drain */
+    /* IO / TX */
     GPIO_ConfigStruct.pin = GPIO_PIN_10;
     GPIO_ConfigStruct.mode = GPIO_MODE_AF_OD;
     GPIO_Config(GPIOB, &GPIO_ConfigStruct);
 
-    /* Configure Smartcard Reset Pin */
-    GPIO_ConfigStruct.pin = GPIO_PIN_11;
-    GPIO_ConfigStruct.mode = GPIO_MODE_OUT_OD;
-    GPIO_Config(GPIOB, &GPIO_ConfigStruct);
+    /* RST, hold low until cold reset in SmartcardTest() */
+    GPIO_ConfigStruct.pin = SC_RST_PIN;
+    GPIO_ConfigStruct.mode = GPIO_MODE_OUT_PP;
+    GPIO_Config(SC_RST_PORT, &GPIO_ConfigStruct);
+    GPIO_ResetBit(SC_RST_PORT, SC_RST_PIN);
 
-    /* Set Smartcard Reset Pin to High */
-    GPIO_SetBit(GPIOB, GPIO_PIN_11);
-
-    /* Configure the NVIC Preemption Priority Bits */
     NVIC_ConfigPriorityGroup(NVIC_PRIORITY_GROUP_1);
     NVIC_EnableIRQRequest(USART3_IRQn, 1, 0);
 
-    /* Smartcard USART (USART3) configuration */
-    /* Smartcard USART (USART3) configured as follow:
-          - Word Length = 9 Bits
-          - 1.5 Stop Bit
-          - Even parity
-          - BaudRate = 9677 baud
-          - Hardware flow control disabled (RTS and CTS signals)
-          - Tx and Rx enabled
-          - USART Clock enabled
-          - USART CPOL Low
-          - USART CPHA on first edge
-          - USART Last Bit Clock Enabled
-    */
-
-    /* Smartcard USART (USART3) Clock set to 4.5MHz (PCLK1 = 36 MHZ / 10) */
+    /* CK = PCLK1 / (2 * PSC) = 36MHz / 10 = 3.6MHz; baud = CK / 372 ≈ 9677 */
     USART_ConfigPrescaler(USART3, 0x05);
-    /* Smartcard USART (USART3) Guard Time set to 16 Bit */
     USART_ConfigGuardTime(USART3, 16);
 
     USART_ClockConfigStruct.clock = USART_CLKEN_ENABLE;
@@ -314,30 +232,103 @@ void SmartcardInit(void)
     USART_ConfigStruct.hardwareFlow = USART_HARDWARE_FLOW_NONE;
     USART_Config(USART3, &USART_ConfigStruct);
 
-    /* Enable the Smartcard USART (USART3) Parity Error Interrupt */
-    USART_EnableInterrupt(USART3, USART_INT_PE);
-
-    /* Enable Smartcard USART (USART3) */
+    /* F1: enable USART first, then Smartcard NACK/SCEN */
     USART_Enable(USART3);
-
-    /* Enable the NACK Transmission */
     USART_EnableSmartCardNACK(USART3);
-
-    /* Enable the Smartcard Interface */
     USART_EnableSmartCard(USART3);
+
+    USART_EnableInterrupt(USART3, USART_INT_PE);
+}
+
+/*!
+ * @brief       Test the inserted card is ISO7816-3 T=0
+ *
+ * @param       None
+ *
+ * @retval      SUCCESS / ERROR
+ *
+ */
+uint32_t SmartcardTest(void)
+{
+    uint32_t Counter = 0;
+    uint32_t got = 0;
+    uint16_t i;
+
+    /* Keep PE IRQ from consuming ATR bytes */
+    NVIC_DisableIRQRequest(USART3_IRQn);
+    USART_DisableInterrupt(USART3, USART_INT_PE);
+
+    (void)USART3->STS;
+    (void)USART_RxData(USART3);
+
+    /* Cold reset: RST low >= 40000 CLK, then release */
+    GPIO_ResetBit(SC_RST_PORT, SC_RST_PIN);
+    tick = 0;
+    while (tick < SMARTCARD_RST_LOW_MS);
+
+    GPIO_SetBit(SC_RST_PORT, SC_RST_PIN);
+
+    for (i = 0; i < 40; i++)
+    {
+        tick = 0;
+        while ((USART_ReadStatusFlag(USART3, USART_FLAG_RXBNE) == RESET) \
+               && (tick < SMARTCARD_BYTE_TIMEOUT_MS))
+        {
+        }
+
+        if (tick >= SMARTCARD_BYTE_TIMEOUT_MS)
+        {
+            break;
+        }
+
+        ReceivedBuffer[i] = (uint8_t)USART_RxData(USART3);
+        got = (uint32_t)i + 1U;
+    }
+
+    USART_EnableInterrupt(USART3, USART_INT_PE);
+    NVIC_EnableIRQRequest(USART3_IRQn, 1, 0);
+
+    if (got == 0U)
+    {
+        return ERROR;
+    }
+
+    for (i = 0; i < 40; i++)
+    {
+        if (ReceivedBuffer[i] == 0)
+        {
+            Counter++;
+        }
+    }
+
+    if (Counter == 40)
+    {
+        return ERROR;
+    }
+
+    if (Smartcard_decode_Answer2reset(ReceivedBuffer) == Smartcard_T0_Protocol)
+    {
+        return SUCCESS;
+    }
+
+    return ERROR;
 }
 
 /*!
  * @brief       Decode the Card ATR Response.
  *
- * @param       card: pointer to the buffer containing the Card ATR.
+ * @param       cardBuff: pointer to the buffer containing the Card ATR.
  *
- * @retval      Card protocol
+ * @retval      Card protocol (0 = T=0 when TD is absent)
  *
  */
 uint8_t Smartcard_decode_Answer2reset(__IO uint8_t* cardBuff)
 {
-    uint32_t i = 0, flag = 0, buf = 0, protocol = 0;
+    uint32_t i;
+    uint32_t idx = 2;
+    uint8_t y;
+    uint8_t protocol = 0;
+    uint8_t tdPresent;
 
     Smartcard_A2RStruct.TS = 0;
     Smartcard_A2RStruct.T0 = 0;
@@ -355,63 +346,47 @@ uint8_t Smartcard_decode_Answer2reset(__IO uint8_t* cardBuff)
     Smartcard_A2RStruct.Tlenght = 0;
     Smartcard_A2RStruct.Hlenght = 0;
 
-    Smartcard_A2RStruct.TS = cardBuff[0]; /* INITIAL CHARACTER */
-    Smartcard_A2RStruct.T0 = cardBuff[1]; /* FORMAT CHARACTER */
-
+    Smartcard_A2RStruct.TS = cardBuff[0];
+    Smartcard_A2RStruct.T0 = cardBuff[1];
     Smartcard_A2RStruct.Hlenght = Smartcard_A2RStruct.T0 & 0x0F;
 
-    if ((Smartcard_A2RStruct.T0 & 0x80) == 0x80)
-    {
-        flag = 1;
-    }
+    y = (uint8_t)((Smartcard_A2RStruct.T0 >> 4) & 0x0F);
+    tdPresent = (uint8_t)((y & 0x08U) != 0U);
 
-    for (i = 0; i < 4; i++)
+    do
     {
-        Smartcard_A2RStruct.Tlenght = Smartcard_A2RStruct.Tlenght + \
-                                      (((Smartcard_A2RStruct.T0 & 0xF0) >> (4 + i)) & 0x1);
-    }
-
-    for (i = 0; i < Smartcard_A2RStruct.Tlenght; i++)
-    {
-        Smartcard_A2RStruct.T[i] = cardBuff[i + 2];
-    }
-
-    protocol = Smartcard_A2RStruct.T[Smartcard_A2RStruct.Tlenght - 1] & 0x0F;
-
-    while (flag)
-    {
-        if ((Smartcard_A2RStruct.T[Smartcard_A2RStruct.Tlenght-1] & 0x80)== 0x80)
+        if ((y & 0x01U) != 0U)
         {
-            flag = 1;
+            Smartcard_A2RStruct.T[Smartcard_A2RStruct.Tlenght++] = cardBuff[idx++];
+        }
+        if ((y & 0x02U) != 0U)
+        {
+            Smartcard_A2RStruct.T[Smartcard_A2RStruct.Tlenght++] = cardBuff[idx++];
+        }
+        if ((y & 0x04U) != 0U)
+        {
+            Smartcard_A2RStruct.T[Smartcard_A2RStruct.Tlenght++] = cardBuff[idx++];
+        }
+        if ((y & 0x08U) != 0U)
+        {
+            uint8_t td = cardBuff[idx++];
+            Smartcard_A2RStruct.T[Smartcard_A2RStruct.Tlenght++] = td;
+            protocol = (uint8_t)(td & 0x0F);
+            y = (uint8_t)((td >> 4) & 0x0F);
+            tdPresent = (uint8_t)((y & 0x08U) != 0U);
         }
         else
         {
-            flag = 0;
+            tdPresent = 0;
         }
-
-        buf = Smartcard_A2RStruct.Tlenght;
-        Smartcard_A2RStruct.Tlenght = 0;
-
-        for (i = 0; i < 4; i++)
-        {
-            Smartcard_A2RStruct.Tlenght = Smartcard_A2RStruct.Tlenght + \
-                                          (((Smartcard_A2RStruct.T[buf - 1] & 0xF0) >> (4 + i)) & 0x1);
-        }
-
-        for (i = 0; i < Smartcard_A2RStruct.Tlenght; i++)
-        {
-            Smartcard_A2RStruct.T[buf + i] = cardBuff[i + 2 + buf];
-        }
-
-        Smartcard_A2RStruct.Tlenght += buf;
-    }
+    } while (tdPresent != 0U);
 
     for (i = 0; i < Smartcard_A2RStruct.Hlenght; i++)
     {
-        Smartcard_A2RStruct.H[i] = cardBuff[i + 2 + Smartcard_A2RStruct.Tlenght];
+        Smartcard_A2RStruct.H[i] = cardBuff[idx + i];
     }
 
-    return ((uint8_t)protocol);
+    return protocol;
 }
 
 /*!
@@ -424,18 +399,14 @@ uint8_t Smartcard_decode_Answer2reset(__IO uint8_t* cardBuff)
  */
 void SmartcardIRQHandler(void)
 {
-    /* If the SC_USART detects a parity error */
     if (USART_ReadIntFlag(USART3, USART_INT_PE) != RESET)
     {
-        /* Enable SC_USART RXNE Interrupt (until receiving the corrupted byte) */
         USART_EnableInterrupt(USART3, USART_INT_RXBNE);
-        /* Flush the SC_USART DR register */
         USART_RxData(USART3);
     }
 
     if (USART_ReadIntFlag(USART3, USART_INT_RXBNE) != RESET)
     {
-        /* Disable SC_USART RXNE Interrupt */
         USART_DisableInterrupt(USART3, USART_INT_RXBNE);
         USART_RxData(USART3);
     }
@@ -445,7 +416,6 @@ void SmartcardIRQHandler(void)
 
 /*!
 * @brief       Redirect C Library function printf to serial port.
-*              After Redirection, you can use printf function.
 *
 * @param       ch:  The characters that need to be send.
 *
@@ -454,14 +424,11 @@ void SmartcardIRQHandler(void)
 *
 * @retval      The characters that need to be send.
 *
-* @note
 */
 int fputc(int ch, FILE* f)
 {
-    /* send a byte of data to the serial port */
     USART_TxData(DEBUG_USART, (uint8_t)ch);
 
-    /* wait for the data to be send  */
     while (USART_ReadStatusFlag(DEBUG_USART, USART_FLAG_TXBE) == RESET);
 
     return (ch);
@@ -471,20 +438,16 @@ int fputc(int ch, FILE* f)
 
 /*!
 * @brief       Redirect C Library function printf to serial port.
-*              After Redirection, you can use printf function.
 *
 * @param       ch:  The characters that need to be send.
 *
 * @retval      The characters that need to be send.
 *
-* @note
 */
 int __io_putchar(int ch)
 {
-    /* send a byte of data to the serial port */
     USART_TxData(DEBUG_USART, ch);
 
-    /* wait for the data to be send  */
     while (USART_ReadStatusFlag(DEBUG_USART, USART_FLAG_TXBE) == RESET);
 
     return ch;
@@ -492,7 +455,6 @@ int __io_putchar(int ch)
 
 /*!
 * @brief       Redirect C Library function printf to serial port.
-*              After Redirection, you can use printf function.
 *
 * @param       file:  Meaningless in this function.
 *
@@ -502,11 +464,11 @@ int __io_putchar(int ch)
 *
 * @retval      The characters that need to be send.
 *
-* @note
 */
 int _write(int file, char *ptr, int len)
 {
     int i;
+
     for (i = 0; i < len; i++)
     {
         __io_putchar(*ptr++);

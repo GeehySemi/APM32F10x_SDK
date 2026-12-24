@@ -3,9 +3,9 @@
  *
  * @brief       This file contains all the functions prototypes for the DBUGMCU firmware library
  *
- * @version     V1.0.4
+ * @version     V1.0.5
  *
- * @date        2022-12-01
+ * @date        2026-11-09
  *
  * @attention
  *
@@ -65,20 +65,21 @@ enum
     DBGMCU_CAN1_STOP            = ((uint32_t)0x00004000),
     DBGMCU_I2C1_SMBUS_TIMEOUT   = ((uint32_t)0x00008000),
     DBGMCU_I2C2_SMBUS_TIMEOUT   = ((uint32_t)0x00010000),
+#if defined(APM32F105xB) || defined(APM32F105xC) || defined(APM32F107xB) || defined(APM32F107xC)
+    DBGMCU_TMR5_STOP            = ((uint32_t)0x00020000),
+    DBGMCU_TMR6_STOP            = ((uint32_t)0x00040000),
+    DBGMCU_TMR7_STOP            = ((uint32_t)0x00080000),
+    DBGMCU_CAN2_STOP            = ((uint32_t)0x00200000),
+#elif defined(APM32F103xC) || defined(APM32F103xD) || defined(APM32F103xE)
     DBGMCU_TMR8_STOP            = ((uint32_t)0x00020000),
     DBGMCU_TMR5_STOP            = ((uint32_t)0x00040000),
     DBGMCU_TMR6_STOP            = ((uint32_t)0x00080000),
     DBGMCU_TMR7_STOP            = ((uint32_t)0x00100000),
     DBGMCU_CAN2_STOP            = ((uint32_t)0x00200000),
-    DBGMCU_TMR15_STOP           = ((uint32_t)0x00400000),
-    DBGMCU_TMR16_STOP           = ((uint32_t)0x00800000),
-    DBGMCU_TMR17_STOP           = ((uint32_t)0x01000000),
-    DBGMCU_TMR12_STOP           = ((uint32_t)0x02000000),
-    DBGMCU_TMR13_STOP           = ((uint32_t)0x04000000),
-    DBGMCU_TMR14_STOP           = ((uint32_t)0x08000000),
-    DBGMCU_TMR9_STOP            = ((uint32_t)0x10000000),
-    DBGMCU_TMR10_STOP           = ((uint32_t)0x20000000),
-    DBGMCU_TMR11_STOP           = ((uint32_t)0x40000000),
+#else
+    /* x4/x6/x8/xB */
+    DBGMCU_CAN2_STOP            = ((uint32_t)0x00200000),
+#endif
 };
 
 /**@} end of group DBGMCU_Enumerations*/

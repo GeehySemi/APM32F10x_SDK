@@ -83,6 +83,8 @@ int main(void)
     BOARD_COMInit(COM1, &usartConfigStruct);
     BOARD_PBInit(BUTTON_KEY2, BUTTON_MODE_GPIO);
     BOARD_PBInit(BUTTON_KEY1, BUTTON_MODE_GPIO);
+    BOARD_LEDInit(LED2);
+    BOARD_LEDInit(LED3);
 
     /* Initialize USB device */
     USB_DeviceInit();

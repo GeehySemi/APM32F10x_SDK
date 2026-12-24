@@ -650,16 +650,16 @@ typedef struct
             __IOM uint32_t TMR4RMP           : 1;
             __IOM uint32_t CAN1RMP           : 2;
             __IOM uint32_t PD01RMP           : 1;
-            __IOM uint32_t TMR5CH4IRMP       : 1;
+            __IM  uint32_t RESERVED1         : 1;
             __IOM uint32_t ADC1_ETRGINJC_RMP : 1;
             __IOM uint32_t ADC1_ETRGREGC_RMP : 1;
             __IOM uint32_t ADC2_ETRGINJC_RMP : 1;
             __IOM uint32_t ADC2_ETRGREGC_RMP : 1;
-            __IM  uint32_t RESERVED1         : 1;
-            __IOM uint32_t CAN2RMP           : 1;
             __IM  uint32_t RESERVED2         : 1;
+            __IOM uint32_t CAN2RMP           : 1;
+            __IM  uint32_t RESERVED3         : 1;
             __OM  uint32_t SWJCFG            : 3;
-            __IM  uint32_t RESERVED3         : 5;
+            __IM  uint32_t RESERVED4         : 5;
         } REMAP1_B;
     } ;
 
@@ -4131,7 +4131,9 @@ typedef struct
             __IOM uint32_t CAN1_STS        : 1;
             __IOM uint32_t I2C1_SMBUS_TIMEOUT_STS : 1;
             __IOM uint32_t I2C2_SMBUS_TIMEOUT_STS : 1;
-            __IM  uint32_t RESERVED3       : 15;
+            __IM  uint32_t RESERVED3       : 4;
+            __IOM uint32_t CAN2_STS        : 1;
+            __IM  uint32_t RESERVED4       : 10;
         } CFG_B;
     };
 } DBGMCU_T;

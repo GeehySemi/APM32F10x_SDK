@@ -1,0 +1,32 @@
+This SDK contains some software subject to open source licenses. In this document, we will introduce you to the terms that
+apply to these open source software components and indicate where you can find these license.
+
+1. \Libraries\CMSIS\
+CMSIS is freely available under an Apache-2.0 license. The source code is derived from ARM CMSIS.
+You can find the license at this directory path.
+
+2. \Libraries\CMSIS\DSP\ComputeLibrary\
+ComputeLibrary is freely available under an MIT license. The source code is derived from ARM Software.
+You can find the license at this directory path.
+
+3. \Middlewares\FreeRTOS\
+FreeRTOS is freely available under an MIT license. The source code is derived from "https://freertos.org/".
+You can find the license at this directory path.
+
+4. \Middlewares\RTThread\
+RT-Thread is freely available under an Apache-2.0 license. The source code is derived from "https://github.com/RT-Thread/rt-thread".
+You can find the license at this directory path.
+
+5. \Middlewares\LwIP\
+lwIP is freely available under a BSD-3-Clause license. The source code is derived from "https://savannah.nongnu.org/projects/lwip/".
+You can find the license at this directory path.
+
+6. \Middlewares\FatFs\
+FatFs is freely available under a BSD-1-Clause style license. The source code is derived from "http://elm-chan.org/fsw/ff/00index_e.html".
+You can find the license at this directory path.
+
+You can also access the applicable open source software terms and related statements at the following URL.
+Apache License : https://opensource.org/license/apache-2-0/
+MIT License : https://opensource.org/license/mit/
+BSD-3-Clause License : https://opensource.org/license/bsd-3-clause/
+BSD-1-Clause License : https://opensource.org/license/bsd-1-clause/

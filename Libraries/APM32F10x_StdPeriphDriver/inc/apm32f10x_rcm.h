@@ -3,9 +3,9 @@
  *
  * @brief       This file contains all the functions prototypes for the RCM firmware library
  *
- * @version     V1.0.4
+ * @version     V1.0.5
  *
- * @date        2022-12-01
+ * @date        2026-11-09
  *
  * @attention
  *
@@ -248,6 +248,16 @@ typedef enum
 } RCM_FPU_DIV_T;
 
 /**
+ * @brief   SDRAM divider Number
+ */
+ typedef enum
+ {
+     RCM_SDRAM_DIV_1,
+     RCM_SDRAM_DIV_2,
+     RCM_SDRAM_DIV_4
+ } RCM_SDRAM_DIV_T;
+
+/**
  * @brief   ADC divider Number
  */
 typedef enum
@@ -488,11 +498,14 @@ void RCM_ConfigAPB1(RCM_APB_DIV_T APB1Div);
 void RCM_ConfigAPB2(RCM_APB_DIV_T APB2Div);
 #if defined(APM32F105xB) || defined(APM32F105xC) || defined(APM32F107xB) || defined(APM32F107xC)
 void RCM_ConfigI2S2CLK(RCM_I2S2CLK_T i2s2ClkSelect);
-void RCM_ConfigI2S3CLK(RCM_I2S2CLK_T i2s3ClkSelect);
+void RCM_ConfigI2S3CLK(RCM_I2S3CLK_T i2s3ClkSelect);
 void RCM_ConfigOTGFSCLK(RCM_OTGFS_DIV_T OTGDiv);
 #else
 void RCM_ConfigUSBCLK(RCM_USB_DIV_T USBDiv);
 void RCM_ConfigFPUCLK(RCM_FPU_DIV_T FPUDiv);
+#if defined(APM32F103xC) || defined(APM32F103xD) || defined(APM32F103xE)
+void RCM_ConfigSDRAMCLK(RCM_SDRAM_DIV_T SDRAMDiv);
+#endif
 #endif /* APM32F105xB || APM32F105xC || APM32F107xB || APM32F107xC */
 void RCM_ConfigADCCLK(RCM_PCLK2_DIV_T ADCDiv);
 

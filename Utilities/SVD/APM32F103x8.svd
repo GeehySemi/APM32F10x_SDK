@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="utf-8" standalone="no"?>
 <!-- File naming: <gigadevice>_<APM32F10xxx>.svd -->
-<device schemaVersion="1.1" xmlns:xs="http://www.w3.org/2001/XMLSchema-instance" xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
+<device schemaVersion="1.1" xmlns:xs="http://www.w3.org/2001/XMLSchema-instance"
+    xs:noNamespaceSchemaLocation="CMSIS-SVD_Schema_1_1.xsd">
     <name>APM32F103x8</name>
     <version>1.0</version>
-    <description>APM32F103x8 SVD APM32F103x8 ARM 32-bit Cortex-M3 Microcontroller based device</description>
+    <description>APM32F103x8 SVD APM32F103x8 ARM 32-bit Cortex-M3 Microcontroller based
+        device</description>
     <cpu>
         <name>CM3</name>
         <revision>r2p1</revision>
@@ -4255,7 +4257,8 @@
                         </field>
                         <field>
                             <name>AWDSGLEN</name>
-                            <description>Enable the watchdog on a single channel in scan mode</description>
+                            <description>Enable the watchdog on a single channel in scan
+                                mode</description>
                             <bitOffset>9</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
@@ -4356,7 +4359,8 @@
                         </field>
                         <field>
                             <name>INJEXTTRGEN</name>
-                            <description>External trigger conversion mode for injected channels</description>
+                            <description>External trigger conversion mode for injected
+                                channels</description>
                             <bitOffset>15</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
@@ -4368,7 +4372,8 @@
                         </field>
                         <field>
                             <name>REGEXTTRGEN</name>
-                            <description>External trigger conversion mode for regular channels</description>
+                            <description>External trigger conversion mode for regular
+                                channels</description>
                             <bitOffset>20</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
@@ -4991,7 +4996,8 @@
                         </field>
                         <field>
                             <name>AWDSGLEN</name>
-                            <description>Enable the watchdog on a single channel in scan mode</description>
+                            <description>Enable the watchdog on a single channel in scan
+                                mode</description>
                             <bitOffset>9</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
@@ -5092,7 +5098,8 @@
                         </field>
                         <field>
                             <name>INJEXTTRGEN</name>
-                            <description>External trigger conversion mode for injected channels</description>
+                            <description>External trigger conversion mode for injected
+                                channels</description>
                             <bitOffset>15</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
@@ -5104,7 +5111,8 @@
                         </field>
                         <field>
                             <name>REGEXTTRGEN</name>
-                            <description>External trigger conversion mode for regular channels</description>
+                            <description>External trigger conversion mode for regular
+                                channels</description>
                             <bitOffset>20</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
@@ -7007,55 +7015,64 @@
                         </field>
                         <field>
                             <name>FTEN10</name>
-                            <description>Falling trigger event configuration of line 10</description>
+                            <description>Falling trigger event configuration of line
+                                10</description>
                             <bitOffset>10</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
                             <name>FTEN11</name>
-                            <description>Falling trigger event configuration of line 11</description>
+                            <description>Falling trigger event configuration of line
+                                11</description>
                             <bitOffset>11</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
                             <name>FTEN12</name>
-                            <description>Falling trigger event configuration of line 12</description>
+                            <description>Falling trigger event configuration of line
+                                12</description>
                             <bitOffset>12</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
                             <name>FTEN13</name>
-                            <description>Falling trigger event configuration of line 13</description>
+                            <description>Falling trigger event configuration of line
+                                13</description>
                             <bitOffset>13</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
                             <name>FTEN14</name>
-                            <description>Falling trigger event configuration of line 14</description>
+                            <description>Falling trigger event configuration of line
+                                14</description>
                             <bitOffset>14</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
                             <name>FTEN15</name>
-                            <description>Falling trigger event configuration of line 15</description>
+                            <description>Falling trigger event configuration of line
+                                15</description>
                             <bitOffset>15</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
                             <name>FTEN16</name>
-                            <description>Falling trigger event configuration of line 16</description>
+                            <description>Falling trigger event configuration of line
+                                16</description>
                             <bitOffset>16</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
                             <name>FTEN17</name>
-                            <description>Falling trigger event configuration of line 17</description>
+                            <description>Falling trigger event configuration of line
+                                17</description>
                             <bitOffset>17</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
                         <field>
                             <name>FTEN18</name>
-                            <description>Falling trigger event configuration of line 18</description>
+                            <description>Falling trigger event configuration of line
+                                18</description>
                             <bitOffset>18</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
@@ -7356,7 +7373,8 @@
                 <register>
                     <name>REMAP1</name>
                     <displayName>REMAP1</displayName>
-                    <description>Alternate function IO remap and Serial wire JTAG configuration register (AFIO_REMAP1)</description>
+                    <description>Alternate function IO remap and Serial wire JTAG configuration
+                        register (AFIO_REMAP1)</description>
                     <addressOffset>0x04</addressOffset>
                     <size>0x20</size>
 
@@ -7448,28 +7466,32 @@
                         </field>
                         <field>
                             <name>ADC1_ETRGINJC_RMP</name>
-                            <description>ADC 1 External trigger injected conversion remapping</description>
+                            <description>ADC 1 External trigger injected conversion
+                                remapping</description>
                             <bitOffset>17</bitOffset>
                             <bitWidth>1</bitWidth>
                             <access>read-write</access>
                         </field>
                         <field>
                             <name>ADC1_ETRGREGC_RMP</name>
-                            <description>ADC 1 external trigger regular conversion remapping</description>
+                            <description>ADC 1 external trigger regular conversion
+                                remapping</description>
                             <bitOffset>18</bitOffset>
                             <bitWidth>1</bitWidth>
                             <access>read-write</access>
                         </field>
                         <field>
                             <name>ADC2_ETRGINJC_RMP</name>
-                            <description>ADC 2 external trigger injected conversion remapping</description>
+                            <description>ADC 2 external trigger injected conversion
+                                remapping</description>
                             <bitOffset>19</bitOffset>
                             <bitWidth>1</bitWidth>
                             <access>read-write</access>
                         </field>
                         <field>
                             <name>ADC2_ETRGREGC_RMP</name>
-                            <description>ADC 2 external trigger regular conversion remapping</description>
+                            <description>ADC 2 external trigger regular conversion
+                                remapping</description>
                             <bitOffset>20</bitOffset>
                             <bitWidth>1</bitWidth>
                             <access>read-write</access>
@@ -7493,7 +7515,8 @@
                 <register>
                     <name>EINTSEL1</name>
                     <displayName>EINTSEL1</displayName>
-                    <description>External interrupt configuration register1 (AFIO_EINTSEL1)</description>
+                    <description>External interrupt configuration register1
+                        (AFIO_EINTSEL1)</description>
                     <addressOffset>0x08</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -7528,7 +7551,8 @@
                 <register>
                     <name>EINTSEL2</name>
                     <displayName>EINTSEL2</displayName>
-                    <description>External interrupt configuration register2 (AFIO_EINTSEL2)</description>
+                    <description>External interrupt configuration register2
+                        (AFIO_EINTSEL2)</description>
                     <addressOffset>0x0C</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -7563,7 +7587,8 @@
                 <register>
                     <name>EINTSEL3</name>
                     <displayName>EINTSEL3</displayName>
-                    <description>External interrupt configuration register3 (AFIO_EINTSEL3)</description>
+                    <description>External interrupt configuration register3
+                        (AFIO_EINTSEL3)</description>
                     <addressOffset>0x10</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -7598,7 +7623,8 @@
                 <register>
                     <name>EINTSEL4</name>
                     <displayName>EINTSEL4</displayName>
-                    <description>External interrupt configuration register4 (AFIO_EINTSEL4)</description>
+                    <description>External interrupt configuration register4
+                        (AFIO_EINTSEL4)</description>
                     <addressOffset>0x14</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -9190,7 +9216,8 @@
                 <register>
                     <name>TXMID0</name>
                     <displayName>TXMID0</displayName>
-                    <description>CAN Each mailbox contains the sending mailbox identifier register 0</description>
+                    <description>CAN Each mailbox contains the sending mailbox identifier register
+                        0</description>
                     <addressOffset>0x180</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -9231,7 +9258,8 @@
                 <register>
                     <name>TXDLEN0</name>
                     <displayName>TXDLEN0</displayName>
-                    <description>CAN Send the mailbox data length and timestamp register 0</description>
+                    <description>CAN Send the mailbox data length and timestamp register
+                        0</description>
                     <addressOffset>0x184</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -9318,7 +9346,8 @@
                 <register>
                     <name>TXMID1</name>
                     <displayName>TXMID1</displayName>
-                    <description>CAN Each mailbox contains the sending mailbox identifier register 1</description>
+                    <description>CAN Each mailbox contains the sending mailbox identifier register
+                        1</description>
                     <addressOffset>0x190</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -9359,7 +9388,8 @@
                 <register>
                     <name>TXDLEN1</name>
                     <displayName>TXDLEN1</displayName>
-                    <description>CAN Send the mailbox data length and timestamp register 1</description>
+                    <description>CAN Send the mailbox data length and timestamp register
+                        1</description>
                     <addressOffset>0x194</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -9458,7 +9488,8 @@
                 <register>
                     <name>TXMID2</name>
                     <displayName>TXMID2</displayName>
-                    <description>CAN Each mailbox contains the sending mailbox identifier register 2</description>
+                    <description>CAN Each mailbox contains the sending mailbox identifier register
+                        2</description>
                     <addressOffset>0x1A0</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -9499,7 +9530,8 @@
                 <register>
                     <name>TXDLEN2</name>
                     <displayName>TXDLEN2</displayName>
-                    <description>CAN Send the mailbox data length and timestamp register 2</description>
+                    <description>CAN Send the mailbox data length and timestamp register
+                        2</description>
                     <addressOffset>0x1A4</addressOffset>
                     <size>0x20</size>
                     <access>read-write</access>
@@ -9598,7 +9630,8 @@
                 <register>
                     <name>RXMID0</name>
                     <displayName>RXMID0</displayName>
-                    <description>CAN Each mailbox contains the receive mailbox identifier register 0</description>
+                    <description>CAN Each mailbox contains the receive mailbox identifier register
+                        0</description>
                     <addressOffset>0x1B0</addressOffset>
                     <size>0x20</size>
                     <access>read-only</access>
@@ -9633,7 +9666,8 @@
                 <register>
                     <name>RXDLEN0</name>
                     <displayName>RXDLEN0</displayName>
-                    <description>CAN receive the mailbox data length and timestamp register 0</description>
+                    <description>CAN receive the mailbox data length and timestamp register
+                        0</description>
                     <addressOffset>0x1B4</addressOffset>
                     <size>0x20</size>
                     <access>read-only</access>
@@ -9726,7 +9760,8 @@
                 <register>
                     <name>RXMID1</name>
                     <displayName>RXMID1</displayName>
-                    <description>CAN Each mailbox contains the receive mailbox identifier register 1</description>
+                    <description>CAN Each mailbox contains the receive mailbox identifier register
+                        1</description>
                     <addressOffset>0x1C0</addressOffset>
                     <size>0x20</size>
                     <access>read-only</access>
@@ -9761,7 +9796,8 @@
                 <register>
                     <name>RXDLEN1</name>
                     <displayName>RXDLEN1</displayName>
-                    <description>CAN receive the mailbox data length and timestamp register 1</description>
+                    <description>CAN receive the mailbox data length and timestamp register
+                        1</description>
                     <addressOffset>0x1C4</addressOffset>
                     <size>0x20</size>
                     <access>read-only</access>
@@ -16593,7 +16629,8 @@
                         </field>
                         <field>
                             <name>ADDRFLG</name>
-                            <description>Address sent (master mode)/matched (slave mode)</description>
+                            <description>Address sent (master mode)/matched (slave
+                                mode)</description>
                             <bitOffset>1</bitOffset>
                             <bitWidth>1</bitWidth>
                             <access>read-only</access>
@@ -16754,7 +16791,8 @@
                     <fields>
                         <field>
                             <name>CLKS</name>
-                            <description>Clock control register in Fast/Standard mode (Master mode)</description>
+                            <description>Clock control register in Fast/Standard mode (Master
+                                mode)</description>
                             <bitOffset>0</bitOffset>
                             <bitWidth>12</bitWidth>
                         </field>
@@ -16783,7 +16821,8 @@
                     <fields>
                         <field>
                             <name>RISETMAX</name>
-                            <description>Maximum rise time in Fast/Standard mode (Master mode)</description>
+                            <description>Maximum rise time in Fast/Standard mode (Master
+                                mode)</description>
                             <bitOffset>0</bitOffset>
                             <bitWidth>6</bitWidth>
                         </field>
@@ -17609,7 +17648,8 @@
                         </field>
                         <field>
                             <name>CHLEN</name>
-                            <description>Channel length (number of bits per audio channel)</description>
+                            <description>Channel length (number of bits per audio
+                                channel)</description>
                             <bitOffset>0</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>
@@ -19400,6 +19440,11 @@
                 <size>0x400</size>
                 <usage>registers</usage>
             </addressBlock>
+            <interrupt>
+                <name>QSPI</name>
+                <description>QSPI global interrupt</description>
+                <value>44</value>
+            </interrupt>
             <registers>
                 <register>
                     <name>CTRL1</name>
@@ -20626,7 +20671,8 @@
                         </field>
                         <field>
                             <name>PMAOUIEN</name>
-                            <description>Packet memory area over / underrun interrupt mask</description>
+                            <description>Packet memory area over / underrun interrupt
+                                mask</description>
                             <bitOffset>14</bitOffset>
                             <bitWidth>1</bitWidth>
                         </field>

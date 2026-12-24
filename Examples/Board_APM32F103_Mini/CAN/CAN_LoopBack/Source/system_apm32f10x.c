@@ -156,7 +156,7 @@ void SystemCoreClockUpdate(void)
 #endif
 
     /* get sys clock */
-    sysClock = RCM->CFG_B.SCLKSEL;
+    sysClock = RCM->CFG_B.SCLKSELSTS;
 
     switch (sysClock)
     {
@@ -213,7 +213,15 @@ void SystemCoreClockUpdate(void)
                 sysClock = pllSource * (pllMull + 2);
             }
 #else
-            pllMull = RCM->CFG_B.PLL1MULCFG + 2;
+            pllMull = RCM->CFG_B.PLL1MULCFG;
+            if (pllMull == 0x0F)
+            {
+                pllMull = 16;
+            }
+            else
+            {
+                pllMull += 2;
+            }
             pllSource = RCM->CFG_B.PLL1SRCSEL;
 
             /* PLL entry clock source is HSE */

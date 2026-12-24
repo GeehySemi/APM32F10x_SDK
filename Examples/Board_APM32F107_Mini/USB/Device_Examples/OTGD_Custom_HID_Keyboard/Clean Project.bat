@@ -22,13 +22,11 @@ rd  /Q /S Project\IAR\Flash
 rd /Q /S Project\IAR\settings
 rd /Q /S Project\IAR\Debug
 rd /Q /S Project\IAR\APM32F103
+rd /Q /S Project\IAR\APM32F105
 rd /Q /S Project\IAR\APM32F107
-rd /Q /S Project\IAR\APM32F103VB
-rd /Q /S Project\IAR\APM32F103ZE
 
 rd /Q /S Project\Eclipse\.settings
 rd /Q /S Project\Eclipse\APM32F103
+rd /Q /S Project\Eclipse\APM32F105
 rd /Q /S Project\Eclipse\APM32F107
-rd /Q /S Project\Eclipse\APM32F103VB
-rd /Q /S Project\Eclipse\APM32F103ZE
 del /Q Project\Eclipse\*.gitignore

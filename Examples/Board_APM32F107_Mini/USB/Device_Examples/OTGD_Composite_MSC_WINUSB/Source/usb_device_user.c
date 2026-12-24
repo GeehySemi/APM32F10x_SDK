@@ -39,6 +39,7 @@
 
 /* Private variables ******************************************************/
 USBD_INFO_T gUsbDeviceFS;
+USBD_COMPOSITE_INFO_T gUsbDevComposite;
 
 USBD_APP_STA_T gUsbDevAppStatus = USBD_APP_IDLE;
 
@@ -131,8 +132,10 @@ static void USB_DevUserHandler(USBD_INFO_T* usbInfo, uint8_t userStatus)
 void USB_DeviceInit(void)
 {
     /* USB device and class init */
-    if(USBD_Init(&gUsbDeviceFS, USBD_SPEED_FS, &USBD_DESC_FS, &USBD_COMPOSITE_CLASS, USB_DevUserHandler) == USBD_OK)
+    if(USBD_Init(&gUsbDeviceFS, USBD_SPEED_FS, &USBD_DESC_FS, USB_DevUserHandler) == USBD_OK)
     {
+        USBD_RegisterClass(&gUsbDeviceFS, &USBD_COMPOSITE_CLASS, &gUsbDevComposite);
+
         /* USB composite init */
         USBD_Composite_Init(&gUsbDeviceFS, &USBD_WINUSB_INTERFACE_FS, &USBD_MEMORY_INTERFACE_FS);
     }

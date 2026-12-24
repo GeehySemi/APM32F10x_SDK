@@ -285,6 +285,7 @@ static void SDRAM_DMCConfig(void)
     DMC_Config_T dmcConfig;
 
     RCM_EnableAHBPeriphClock(RCM_SDRAM_PERIPH);
+    RCM_ConfigSDRAMCLK(RCM_SDRAM_DIV_2);
 
     dmcConfig.bankWidth = DMC_BANK_WIDTH_1;
     dmcConfig.clkPhase = DMC_CLK_PHASE_REVERSE;

@@ -60,7 +60,6 @@ USBD_CLASS_T USBD_COMPOSITE_CLASS =
 {
     /* Class handler */
     "Class Composite",
-    NULL,
     USBD_Composite_ClassInitHandler,
     USBD_Composite_ClassDeInitHandler,
     USBD_Composite_SOFHandler,

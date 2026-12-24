@@ -64,9 +64,9 @@ typedef enum
 
 USBD_STA_T USBD_Init(USBD_INFO_T* usbInfo, USBD_SPEED_T usbDevSpeed, \
                      USBD_DESC_T* usbDevDesc, \
-                     USBD_CLASS_T* usbDevClass, \
                      void (*userCallbackFunc)(struct _USBD_INFO_T*, uint8_t));
 USBD_STA_T USBD_DeInit(USBD_INFO_T* usbInfo);
+USBD_STA_T USBD_RegisterClass(USBD_INFO_T* usbInfo, USBD_CLASS_T* usbDevClass, void *classData);
 void USBD_HardwareInit(USBD_INFO_T* usbInfo);
 void USBD_HardwareReset(USBD_INFO_T* usbInfo);
 USBD_STA_T USBD_SetSpeed(USBD_INFO_T* usbInfo, USBD_DEVICE_SPEED_T speed);

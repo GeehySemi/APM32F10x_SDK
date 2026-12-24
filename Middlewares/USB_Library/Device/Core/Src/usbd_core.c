@@ -49,15 +49,12 @@
  *
  * @param     usbDevDesc
  *
- * @param     usbDevClass
- *
  * @param     userCallback
  *
  * @retval    usb device status
  */
 USBD_STA_T USBD_Init(USBD_INFO_T* usbInfo, USBD_SPEED_T usbDevSpeed, \
                      USBD_DESC_T* usbDevDesc, \
-                     USBD_CLASS_T* usbDevClass, \
                      void (*userCallbackFunc)(struct _USBD_INFO_T*, uint8_t))
 {
     USBD_STA_T usbStatus = USBD_OK;
@@ -66,17 +63,6 @@ USBD_STA_T USBD_Init(USBD_INFO_T* usbInfo, USBD_SPEED_T usbDevSpeed, \
     if (usbDevDesc != NULL)
     {
         usbInfo->devDesc = usbDevDesc;
-    }
-
-    /* Register class function */
-    if (usbDevClass == NULL)
-    {
-        usbStatus = USBD_FAIL;
-        return usbStatus;
-    }
-    else
-    {
-        usbInfo->devClass[usbInfo->classNum++] = usbDevClass;
     }
 
     /* Register user application */
@@ -103,14 +89,24 @@ USBD_STA_T USBD_Init(USBD_INFO_T* usbInfo, USBD_SPEED_T usbDevSpeed, \
 USBD_STA_T USBD_DeInit(USBD_INFO_T* usbInfo)
 {
     USBD_STA_T usbStatus = USBD_OK;
+    uint8_t i;
     
     usbInfo->devState = USBD_DEV_DEFAULT;
-    usbInfo->classNum = 0;
 
-    if(usbInfo->devClass[0] != NULL)
+    for (i = 0U; i < usbInfo->classNum; i++)
     {
-        usbInfo->devClass[0]->ClassDeInitHandler(usbInfo, usbInfo->devCfg);
+        if (usbInfo->devClass[i] != NULL)
+        {
+            usbInfo->devClass[i]->ClassDeInitHandler(usbInfo, usbInfo->devCfg);
+        }
+
+        if (usbInfo->devClassData[i] != NULL)
+        {
+            usbInfo->devClassData[i] = NULL;
+        }
     }
+
+    usbInfo->classNum = 0;
     
     if(usbInfo->dataPoint != NULL)
     {
@@ -118,13 +114,43 @@ USBD_STA_T USBD_DeInit(USBD_INFO_T* usbInfo)
     
         USBD_StopDeviceCallback(usbInfo);
     }
-    
+
     usbInfo->userCallback = NULL;
     usbInfo->devDesc = NULL;
-    
+
     /* Reset USB hardware */
     USBD_HardwareReset(usbInfo);
-    
+
+    return usbStatus;
+}
+
+/*!
+ * @brief     USB device register class
+ *
+ * @param     usbInfo : usb handler information
+ *
+ * @param     usbDevClass
+ * 
+ * @param     classData
+ *
+ * @retval    usb device status
+ */
+USBD_STA_T USBD_RegisterClass(USBD_INFO_T* usbInfo, USBD_CLASS_T* usbDevClass, void *classData)
+{
+    USBD_STA_T usbStatus = USBD_OK;
+
+    /* Register class function */
+    if ((usbDevClass == NULL) || (classData == NULL))
+    {
+        return USBD_FAIL;
+    }
+    else
+    {
+        usbInfo->devClass[usbInfo->classNum] = usbDevClass;
+        usbInfo->devClassData[usbInfo->classNum] = classData;
+        usbInfo->classNum++;
+    }
+
     return usbStatus;
 }
 

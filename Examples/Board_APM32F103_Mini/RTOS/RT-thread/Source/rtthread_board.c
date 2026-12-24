@@ -56,15 +56,16 @@ static rt_uint32_t _SysTick_Config(rt_uint32_t ticks)
 #if defined(__ARMCC_VERSION)
     extern int Image$$RW_IRAM1$$ZI$$Limit;
     #define HEAP_BEGIN      ((void *)&Image$$RW_IRAM1$$ZI$$Limit)
+    #define HEAP_END        APM32_SRAM_END
 #elif __ICCARM__
-    #pragma section="CSTACK"
-    #define HEAP_BEGIN      (__segment_end("CSTACK"))
+    static rt_uint8_t rt_heap[16 * 1024];
+    #define HEAP_BEGIN      (rt_heap)
+    #define HEAP_END        (rt_heap + sizeof(rt_heap))
 #else
-    extern int __bss_end;
-    #define HEAP_BEGIN      ((void *)&__bss_end)
+    static rt_uint8_t rt_heap[16 * 1024];
+    #define HEAP_BEGIN      (rt_heap)
+    #define HEAP_END        (rt_heap + sizeof(rt_heap))
 #endif
-
-#define HEAP_END        APM32_SRAM_END
 
 
 RT_WEAK void* rt_heap_begin_get(void)
@@ -113,7 +114,7 @@ void rt_hw_board_init(void)
      * Enable the hardware timer and call the rt_os_tick_callback function
      * periodically with the frequency RT_TICK_PER_SECOND.
      */
-    SystemCoreClockUpdate();
+    SystemClockConfig();
     _SysTick_Config(SystemCoreClock / RT_TICK_PER_SECOND);
 
     /* Call components board initial (use INIT_BOARD_EXPORT()) */
@@ -138,7 +139,7 @@ static int uart_init(void)
     /* USART config */
     USART_ConfigStruct.baudRate = 115200;
     USART_ConfigStruct.hardwareFlow = USART_HARDWARE_FLOW_NONE;
-    USART_ConfigStruct.mode = USART_MODE_TX;
+    USART_ConfigStruct.mode = USART_MODE_TX_RX;
     USART_ConfigStruct.parity = USART_PARITY_NONE;
     USART_ConfigStruct.stopBits = USART_STOP_BIT_1;
     USART_ConfigStruct.wordLength = USART_WORD_LEN_8B;

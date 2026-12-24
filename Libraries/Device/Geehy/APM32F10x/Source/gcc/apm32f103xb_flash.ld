@@ -37,6 +37,8 @@ _rom_size = 0x0020000;
 /* RAM Base Address           */
 _ram_base = 0x20000000;
 /* RAM Size (in Bytes) */
+/* APM32F103xB_D is 0x00005000*/
+/* APM32F103xB_E is 0x00009000*/
 _ram_size = 0x00005000;
 
 /* Stack / Heap Configuration */

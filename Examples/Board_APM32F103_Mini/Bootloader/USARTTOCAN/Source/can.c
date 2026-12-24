@@ -196,7 +196,7 @@ void Can_Write(uint8_t id, uint8_t *dat, uint16_t len)
     {
         while(delay--)
         {
-            __nop();
+            __NOP();
         }
     }
     CAN_TxMessage(CAN1, &txMsg);

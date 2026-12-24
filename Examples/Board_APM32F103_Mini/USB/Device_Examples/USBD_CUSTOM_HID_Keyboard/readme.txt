@@ -23,11 +23,10 @@
  *  and limitations under the License.
  */
 
-
 &par Example Description
 
 This example describes how to use USBD to simulate a custom HID keyboard.
-Press KEY1 will send the report descriptor of a - z or Enter to the USB host.
+Press KEY2 will send the report descriptor of a - z or Enter to the USB host.
 The state of Capslock and numlock determine whether LED2 and LED3 are on or off.  
 
 &par Hardware Description

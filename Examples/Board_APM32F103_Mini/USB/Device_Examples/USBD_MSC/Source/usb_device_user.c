@@ -38,6 +38,7 @@
 
 /* Private variables ******************************************************/
 USBD_INFO_T gUsbDeviceFS;
+USBD_MSC_INFO_T gUsbDevMSC;
 
 USBD_APP_STA_T gUsbDevAppStatus = USBD_APP_IDLE;
 
@@ -132,7 +133,9 @@ void USB_DeviceInit(void)
     USBD_MSC_RegisterMemory(&gUsbDeviceFS, &USBD_MEMORY_INTERFACE_FS);
 
     /* USB device and class init */
-    USBD_Init(&gUsbDeviceFS, USBD_SPEED_FS, &USBD_DESC_FS, &USBD_MSC_CLASS, USB_DevUserHandler);
+    USBD_Init(&gUsbDeviceFS, USBD_SPEED_FS, &USBD_DESC_FS, USB_DevUserHandler);
+
+    USBD_RegisterClass(&gUsbDeviceFS, &USBD_MSC_CLASS, &gUsbDevMSC);
 }
 
 /*!

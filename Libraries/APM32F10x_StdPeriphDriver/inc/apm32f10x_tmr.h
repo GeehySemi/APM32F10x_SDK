@@ -501,7 +501,7 @@ typedef struct
     uint16_t               period;            /*!< This must between 0x0000 and 0xFFFF */
     uint16_t               division;          /*!< This must between 0x0000 and 0xFFFF */
     uint8_t                repetitionCounter; /*!< This must between 0x00 and 0xFF, only for TMR1 and TMR8. */
-} TMR_BaseConfig_T; ;
+} TMR_BaseConfig_T;
 
 /**
  * @brief    TMR Output Compare Configure structure definition

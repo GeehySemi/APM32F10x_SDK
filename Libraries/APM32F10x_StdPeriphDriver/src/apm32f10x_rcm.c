@@ -3,9 +3,9 @@
  *
  * @brief       This file provides all the RCM firmware functions
  *
- * @version     V1.0.4
+ * @version     V1.0.5
  *
- * @date        2022-12-01
+ * @date        2026-11-09
  *
  * @attention
  *
@@ -262,7 +262,6 @@ void RCM_ConfigPLL(RCM_PLLSEL_T pllSelect, RCM_PLLMF_T pllMf)
     RCM->CFG_B.PLL1MULCFG = pllMf;
     RCM->CFG_B.PLL1SRCSEL = pllSelect & 0x01;
 
-// TODO: check APM32F103x
 #if defined(APM32F103x4) || defined(APM32F103x6) || defined(APM32F103x8) || defined(APM32F103xB) || defined(APM32F103xC) || defined(APM32F103xD) || defined(APM32F103xE)
     RCM->CFG_B.PLLHSEPSC = (pllSelect >> 1) & 0x01;
 #endif
@@ -573,7 +572,7 @@ void RCM_ConfigI2S2CLK(RCM_I2S2CLK_T i2s2ClkSelect)
  *
  * @note      I2S3 clock source should be changed when I2S3 Clock is disabled.
  */
-void RCM_ConfigI2S3CLK(RCM_I2S2CLK_T i2s3ClkSelect)
+void RCM_ConfigI2S3CLK(RCM_I2S3CLK_T i2s3ClkSelect)
 {
     RCM->CFG2_B.I2S3SRCSEL = i2s3ClkSelect;
 }
@@ -624,6 +623,24 @@ void RCM_ConfigFPUCLK(RCM_FPU_DIV_T FPUDiv)
 {
     RCM->CFG_B.FPUPSC = FPUDiv;
 }
+
+#if defined(APM32F103xC) || defined(APM32F103xD) || defined(APM32F103xE)
+/*!
+ * @brief     Configures the SDRAM clock prescaler
+ *
+ * @param     SDRAMDiv: Specifies the SDRAM clock prescaler from the AHB clock.
+ *                     This parameter can be one of the following values:
+ *                     @arg RCM_SDRAM_DIV_1 : SDRAMCLK = DMC
+ *                     @arg RCM_SDRAM_DIV_2 : SDRAMCLK = DMC /2
+ *                     @arg RCM_SDRAM_DIV_4 : SDRAMCLK = DMC /4
+ *
+ * @retval    None
+ */
+ void RCM_ConfigSDRAMCLK(RCM_SDRAM_DIV_T SDRAMDiv)
+ {
+     RCM->CFG_B.SDRAMPSC = SDRAMDiv;
+ }
+#endif
 #endif /* APM32F105xB || APM32F105xC || APM32F107xB || APM32F107xC */
 
 
@@ -702,7 +719,7 @@ uint32_t RCM_ReadSYSCLKFreq(void)
 #endif /* APM32F105xB || APM32F105xC || APM32F107xB || APM32F107xC */
 
     /* get sys clock */
-    sysClock = RCM->CFG_B.SCLKSEL;
+    sysClock = RCM->CFG_B.SCLKSELSTS;
 
     switch (sysClock)
     {
@@ -759,7 +776,15 @@ uint32_t RCM_ReadSYSCLKFreq(void)
                 sysClock = pllSource * (pllMull + 2);
             }
 #else
-            pllMull = RCM->CFG_B.PLL1MULCFG + 2;
+            pllMull = RCM->CFG_B.PLL1MULCFG;
+            if (pllMull == 0x0F)
+            {
+                pllMull = 16;
+            }
+            else
+            {
+                pllMull += 2;
+            }
             pllSource = RCM->CFG_B.PLL1SRCSEL;
 
             /* PLL entry clock source is HSE */
@@ -874,9 +899,9 @@ uint32_t RCM_ReadADCCLKFreq(void)
  *                       @arg RCM_AHB_PERIPH_EMMC       : Enable EMMC clock (Only for High-density devices for APM32F103xx)
  *                       @arg RCM_AHB_PERIPH_SDIO       : Enable SDIO clock (Only for High-density devices for APM32F103xx)
  *                       @arg RCM_AHB_PERIPH_OTG_FS     : Enable OTG FS clock (Only for APM32F105xx or APM32F107xx)
- *                       @arg RCM_AHB_PERIPH_ETH_MAC    : Enable Ethernet MAC clock (Only for APM32F105xx or APM32F107xx)
- *                       @arg RCM_AHB_PERIPH_ETH_MAC_TX : Enable Ethernet MAC TX clock (Only for APM32F105xx or APM32F107xx)
- *                       @arg RCM_AHB_PERIPH_ETH_MAC_RX : Enable Ethernet MAC RX clock (Only for APM32F105xx or APM32F107xx)
+ *                       @arg RCM_AHB_PERIPH_ETH_MAC    : Enable Ethernet MAC clock (Only for APM32F107xx)
+ *                       @arg RCM_AHB_PERIPH_ETH_MAC_TX : Enable Ethernet MAC TX clock (Only for APM32F107xx)
+ *                       @arg RCM_AHB_PERIPH_ETH_MAC_RX : Enable Ethernet MAC RX clock (Only for APM32F107xx)
  *
  * @retval   None
  */
@@ -900,9 +925,9 @@ void RCM_EnableAHBPeriphClock(uint32_t AHBPeriph)
  *                       @arg RCM_AHB_PERIPH_EMMC       : Disable EMMC clock (Only for High-density devices for APM32F103xx)
  *                       @arg RCM_AHB_PERIPH_SDIO       : Disable SDIO clock (Only for High-density devices for APM32F103xx)
  *                       @arg RCM_AHB_PERIPH_OTG_FS     : Disable OTG FS clock (Only for APM32F105xx or APM32F107xx)
- *                       @arg RCM_AHB_PERIPH_ETH_MAC    : Disable Ethernet MAC clock (Only for APM32F105xx or APM32F107xx)
- *                       @arg RCM_AHB_PERIPH_ETH_MAC_TX : Disable Ethernet MAC TX clock (Only for APM32F105xx or APM32F107xx)
- *                       @arg RCM_AHB_PERIPH_ETH_MAC_RX : Disable Ethernet MAC RX clock (Only for APM32F105xx or APM32F107xx)
+ *                       @arg RCM_AHB_PERIPH_ETH_MAC    : Disable Ethernet MAC clock (Only for APM32F107xx)
+ *                       @arg RCM_AHB_PERIPH_ETH_MAC_TX : Disable Ethernet MAC TX clock (Only for APM32F107xx)
+ *                       @arg RCM_AHB_PERIPH_ETH_MAC_RX : Disable Ethernet MAC RX clock (Only for APM32F107xx)
  *
  * @retval   None
  */

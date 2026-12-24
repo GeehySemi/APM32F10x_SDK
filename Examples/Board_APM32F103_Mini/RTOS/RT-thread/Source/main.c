@@ -63,9 +63,6 @@ static void led1_thread_entry(void* parameter)
  */
 int main(void)
 {
-    /* System clocks configuration */
-    SystemClockConfig();
-
     BOARD_LEDInit(LED2);
     BOARD_LEDInit(LED3);
 

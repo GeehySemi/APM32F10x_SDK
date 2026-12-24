@@ -162,7 +162,7 @@ void ADC_Init(void)
     /* Enable GPIOA clock */
     RCM_EnableAPB2PeriphClock(RCM_APB2_PERIPH_GPIOA);
 
-    /* Configure PC0 (ADC Channel0) as analog input */
+    /* Configure PA0 (ADC Channel0) as analog input */
     GPIO_ConfigStructInit(&gpioConfig);
     gpioConfig.mode    = GPIO_MODE_ANALOG;
     gpioConfig.pin     = GPIO_PIN_0;

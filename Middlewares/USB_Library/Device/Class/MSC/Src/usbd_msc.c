@@ -62,7 +62,6 @@ USBD_CLASS_T USBD_MSC_CLASS =
 {
     /* Class handler */
     "Class MSC",
-    NULL,
     USBD_MSC_ClassInitHandler,
     USBD_MSC_ClassDeInitHandler,
     USBD_MSC_SOFHandler,
@@ -97,22 +96,18 @@ static USBD_STA_T USBD_MSC_ClassInitHandler(USBD_INFO_T* usbInfo, uint8_t cfgInd
 {
     USBD_STA_T usbStatus = USBD_OK;
 
-    USBD_MSC_INFO_T* usbDevMSC;
+    /* Link class data */
+    USBD_MSC_INFO_T* usbDevMSC = (USBD_MSC_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     UNUSED(cfgIndex);
-
-    /* Link class data */
-    usbInfo->devClass[usbInfo->classID]->classData = (USBD_MSC_INFO_T*)malloc(sizeof(USBD_MSC_INFO_T));
-    usbDevMSC = (USBD_MSC_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
-    memset(usbDevMSC, 0, sizeof(USBD_MSC_INFO_T));
-
-    USBD_USR_Debug("USBD_MSC_INFO_T size %d\r\n", sizeof(USBD_MSC_INFO_T));
 
     if (usbDevMSC == NULL)
     {
         USBD_USR_LOG("usbDevMSC is NULL");
         return USBD_FAIL;
     }
+
+    memset(usbDevMSC, 0, sizeof(USBD_MSC_INFO_T));
 
     usbDevMSC->epInAddr = USBD_MSC_IN_EP_ADDR;
     usbDevMSC->epOutAddr = USBD_MSC_OUT_EP_ADDR;
@@ -155,7 +150,7 @@ static USBD_STA_T USBD_MSC_ClassInitHandler(USBD_INFO_T* usbInfo, uint8_t cfgInd
 static USBD_STA_T USBD_MSC_ClassDeInitHandler(USBD_INFO_T* usbInfo, uint8_t cfgIndex)
 {
     USBD_STA_T usbStatus = USBD_OK;
-    USBD_MSC_INFO_T* usbDevMSC = (USBD_MSC_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_MSC_INFO_T* usbDevMSC = (USBD_MSC_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     UNUSED(cfgIndex);
 
@@ -175,12 +170,6 @@ static USBD_STA_T USBD_MSC_ClassDeInitHandler(USBD_INFO_T* usbInfo, uint8_t cfgI
     if (usbInfo->devClassUserData[usbInfo->classID] != NULL)
     {
         USBD_MSC_BOT_DeInit(usbInfo);
-    }
-
-    if (usbInfo->devClass[usbInfo->classID]->classData != NULL)
-    {
-        free(usbInfo->devClass[usbInfo->classID]->classData);
-        usbInfo->devClass[usbInfo->classID]->classData = 0;
     }
 
     return usbStatus;
@@ -215,7 +204,7 @@ static USBD_STA_T USBD_MSC_SetupHandler(USBD_INFO_T* usbInfo, USBD_REQ_SETUP_T* 
 {
     USBD_STA_T  usbStatus = USBD_OK;
 
-    USBD_MSC_INFO_T* usbDevMSC = (USBD_MSC_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_MSC_INFO_T* usbDevMSC = (USBD_MSC_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     uint8_t request;
     uint8_t reqType;
@@ -359,7 +348,7 @@ static USBD_STA_T USBD_MSC_DataInHandler(USBD_INFO_T* usbInfo, uint8_t epNum)
 {
     USBD_STA_T  usbStatus = USBD_OK;
     uint8_t reqStatus = USBD_BUSY;
-    USBD_MSC_INFO_T* usbDevMSC = (USBD_MSC_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_MSC_INFO_T* usbDevMSC = (USBD_MSC_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     UNUSED(epNum);
 
@@ -405,7 +394,7 @@ static USBD_STA_T USBD_MSC_DataOutHandler(USBD_INFO_T* usbInfo, uint8_t epNum)
 {
     USBD_STA_T  usbStatus = USBD_OK;
     uint8_t reqStatus = USBD_BUSY;
-    USBD_MSC_INFO_T* usbDevMSC = (USBD_MSC_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_MSC_INFO_T* usbDevMSC = (USBD_MSC_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     UNUSED(epNum);
 

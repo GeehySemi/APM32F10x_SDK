@@ -61,7 +61,6 @@ USBD_CLASS_T USBD_WINUSB_CLASS =
 {
     /* Class handler */
     "Class WINUSB",
-    NULL,
     USBD_WINUSB_ClassInitHandler,
     USBD_WINUSB_ClassDeInitHandler,
     USBD_WINUSB_SOFHandler,
@@ -228,22 +227,18 @@ static USBD_STA_T USBD_WINUSB_ClassInitHandler(USBD_INFO_T* usbInfo, uint8_t cfg
 {
     USBD_STA_T usbStatus = USBD_OK;
 
-    USBD_WINUSB_INFO_T* usbDevWINUSB;
+    /* Link class data */
+    USBD_WINUSB_INFO_T* usbDevWINUSB = (USBD_WINUSB_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     UNUSED(cfgIndex);
-
-    /* Link class data */
-    usbInfo->devClass[usbInfo->classID]->classData = (USBD_WINUSB_INFO_T*)malloc(sizeof(USBD_WINUSB_INFO_T));
-    usbDevWINUSB = (USBD_WINUSB_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
-    memset(usbDevWINUSB, 0, sizeof(USBD_WINUSB_INFO_T));
-
-    USBD_USR_Debug("USBD_WINUSB_INFO_T size %d\r\n", sizeof(USBD_WINUSB_INFO_T));
 
     if (usbDevWINUSB == NULL)
     {
         USBD_USR_LOG("usbDevWINUSB is NULL");
         return USBD_FAIL;
     }
+
+    memset(usbDevWINUSB, 0, sizeof(USBD_WINUSB_INFO_T));
 
     usbDevWINUSB->epInAddr = USBD_WINUSB_DATA_IN_EP_ADDR;
     usbDevWINUSB->epOutAddr = USBD_WINUSB_DATA_OUT_EP_ADDR;
@@ -315,7 +310,7 @@ static USBD_STA_T USBD_WINUSB_ClassInitHandler(USBD_INFO_T* usbInfo, uint8_t cfg
 static USBD_STA_T USBD_WINUSB_ClassDeInitHandler(USBD_INFO_T* usbInfo, uint8_t cfgIndex)
 {
     USBD_STA_T usbStatus = USBD_OK;
-    USBD_WINUSB_INFO_T* usbDevWINUSB = (USBD_WINUSB_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_WINUSB_INFO_T* usbDevWINUSB = (USBD_WINUSB_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     UNUSED(cfgIndex);
 
@@ -332,17 +327,11 @@ static USBD_STA_T USBD_WINUSB_ClassDeInitHandler(USBD_INFO_T* usbInfo, uint8_t c
     USBD_EP_CloseCallback(usbInfo, usbDevWINUSB->epInAddr);
     usbInfo->devEpIn[usbDevWINUSB->epInAddr & 0x0F].useStatus = DISABLE;
     
-    if (usbInfo->devClass[usbInfo->classID]->classData != NULL)
+    if(((USBD_WINUSB_INTERFACE_T *)usbInfo->devClassUserData[usbInfo->classID])->ItfDeInit != NULL)
     {
-        if(((USBD_WINUSB_INTERFACE_T *)usbInfo->devClassUserData[usbInfo->classID])->ItfDeInit != NULL)
-        {
-            ((USBD_WINUSB_INTERFACE_T *)usbInfo->devClassUserData[usbInfo->classID])->ItfDeInit();
-        }
-        
-        free(usbInfo->devClass[usbInfo->classID]->classData);
-        usbInfo->devClass[usbInfo->classID]->classData = 0;
+        ((USBD_WINUSB_INTERFACE_T *)usbInfo->devClassUserData[usbInfo->classID])->ItfDeInit();
     }
-    
+
     return usbStatus;
 }
 
@@ -398,7 +387,7 @@ USBD_STA_T USBD_WINUSB_CtrlReceiveData(USBD_INFO_T* usbInfo, uint8_t *buffer, ui
 static USBD_STA_T USBD_WINUSB_SetupHandler(USBD_INFO_T* usbInfo, USBD_REQ_SETUP_T* req)
 {
     USBD_STA_T  usbStatus = USBD_OK;
-    USBD_WINUSB_INFO_T* usbDevWINUSB = (USBD_WINUSB_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_WINUSB_INFO_T* usbDevWINUSB = (USBD_WINUSB_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
     uint8_t request;
     uint8_t reqType;
@@ -551,7 +540,7 @@ static USBD_STA_T USBD_WINUSB_SetupHandler(USBD_INFO_T* usbInfo, USBD_REQ_SETUP_
 static USBD_STA_T USBD_WINUSB_DataInHandler(USBD_INFO_T* usbInfo, uint8_t epNum)
 {
     USBD_STA_T  usbStatus = USBD_OK;
-    USBD_WINUSB_INFO_T* usbDevWINUSB = (USBD_WINUSB_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_WINUSB_INFO_T* usbDevWINUSB = (USBD_WINUSB_INFO_T*)usbInfo->devClassData[usbInfo->classID];
 
 #if defined(USE_DAL_DRIVER)
     PCD_HandleTypeDef* usbdh = (PCD_HandleTypeDef *)usbInfo->dataPoint;
@@ -607,7 +596,7 @@ static USBD_STA_T USBD_WINUSB_DataInHandler(USBD_INFO_T* usbInfo, uint8_t epNum)
 static USBD_STA_T USBD_WINUSB_DataOutHandler(USBD_INFO_T* usbInfo, uint8_t epNum)
 {
     USBD_STA_T  usbStatus = USBD_OK;
-    USBD_WINUSB_INFO_T* usbDevWINUSB = (USBD_WINUSB_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_WINUSB_INFO_T* usbDevWINUSB = (USBD_WINUSB_INFO_T*)usbInfo->devClassData[usbInfo->classID];
     
     if (usbDevWINUSB == NULL)
     {
@@ -636,7 +625,7 @@ static USBD_STA_T USBD_WINUSB_DataOutHandler(USBD_INFO_T* usbInfo, uint8_t epNum
 USBD_STA_T USBD_WINUSB_ConfigTxBuffer(USBD_INFO_T* usbInfo, uint8_t *buffer, uint32_t length)
 {
     USBD_STA_T  usbStatus = USBD_OK;
-    USBD_WINUSB_INFO_T* usbDevWINUSB = (USBD_WINUSB_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_WINUSB_INFO_T* usbDevWINUSB = (USBD_WINUSB_INFO_T*)usbInfo->devClassData[usbInfo->classID];
     
     if (usbDevWINUSB == NULL)
     {
@@ -661,7 +650,7 @@ USBD_STA_T USBD_WINUSB_ConfigTxBuffer(USBD_INFO_T* usbInfo, uint8_t *buffer, uin
 USBD_STA_T USBD_WINUSB_ConfigRxBuffer(USBD_INFO_T* usbInfo, uint8_t *buffer)
 {
     USBD_STA_T  usbStatus = USBD_OK;
-    USBD_WINUSB_INFO_T* usbDevWINUSB = (USBD_WINUSB_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_WINUSB_INFO_T* usbDevWINUSB = (USBD_WINUSB_INFO_T*)usbInfo->devClassData[usbInfo->classID];
     
     if (usbDevWINUSB == NULL)
     {
@@ -705,7 +694,7 @@ USBD_STA_T USBD_WINUSB_RegisterItf(USBD_INFO_T* usbInfo, USBD_WINUSB_INTERFACE_T
 USBD_STA_T USBD_WINUSB_TxPacket(USBD_INFO_T* usbInfo)
 {
     USBD_STA_T usbStatus = USBD_BUSY;
-    USBD_WINUSB_INFO_T* usbDevWINUSB = (USBD_WINUSB_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_WINUSB_INFO_T* usbDevWINUSB = (USBD_WINUSB_INFO_T*)usbInfo->devClassData[usbInfo->classID];
     
     if (usbDevWINUSB == NULL)
     {
@@ -736,7 +725,7 @@ USBD_STA_T USBD_WINUSB_TxPacket(USBD_INFO_T* usbInfo)
 USBD_STA_T USBD_WINUSB_RxPacket(USBD_INFO_T* usbInfo)
 {
     USBD_STA_T usbStatus = USBD_BUSY;
-    USBD_WINUSB_INFO_T* usbDevWINUSB = (USBD_WINUSB_INFO_T*)usbInfo->devClass[usbInfo->classID]->classData;
+    USBD_WINUSB_INFO_T* usbDevWINUSB = (USBD_WINUSB_INFO_T*)usbInfo->devClassData[usbInfo->classID];
     
     if (usbDevWINUSB == NULL)
     {

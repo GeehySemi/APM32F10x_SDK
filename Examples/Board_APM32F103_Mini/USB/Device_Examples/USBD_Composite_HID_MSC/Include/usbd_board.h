@@ -48,7 +48,7 @@
 #define USB_SELECT                          USB2
 
 #define USBD_SUP_CLASS_MAX_NUM              1
-#define USBD_SUP_INTERFACE_MAX_NUM          1
+#define USBD_SUP_INTERFACE_MAX_NUM          2
 #define USBD_SUP_CONFIGURATION_MAX_NUM      1
 #define USBD_SUP_STR_DESC_MAX_NUM           512
 

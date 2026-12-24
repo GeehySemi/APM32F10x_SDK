@@ -69,7 +69,7 @@ const osThreadAttr_t ThreadStart_Attr =
     .name = "osRtxStartThread",
     .attr_bits = osThreadDetached,
     .priority = osPriorityHigh4,
-    .stack_size = 2048,
+    .stack_size = 512,
 };
 
 const osThreadAttr_t ThreadLedToggle_Attr =
@@ -165,9 +165,6 @@ void UserTaskInit(void* pvParameters)
 
     /* USART Initialization */
     USART_Init();
-
-    SystemCoreClockUpdate();
-    SysTick_Config(SystemCoreClock / 1000);
 
     /* User task create */
     xTaskUserCreate();

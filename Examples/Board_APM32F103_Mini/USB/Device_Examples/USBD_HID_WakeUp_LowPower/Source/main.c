@@ -94,7 +94,7 @@ int main(void)
     while (1)
     {
         USB_DevUserApplication();
-        BOARD_DelayMs(100);
+        BOARD_DelayMs(500);
         BOARD_LEDToggle(LED2);
     }
 }

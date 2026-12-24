@@ -38,7 +38,7 @@ USART1 sends data to upper computer. You can check the data in a Serial Port Uti
   - Transmit enabled
 
 Smartcard USART (USART3) configured as follow:
-  - BaudRate    = 12096 baud
+  - BaudRate    = 9677 baud (CK/372, CK=3.6MHz)
   - Word Length = 9 Bits
   - 1.5 Stop Bit
   - Even parity
@@ -50,9 +50,10 @@ Smartcard USART (USART3) configured as follow:
   - USART Last Bit Clock Enabled
 
 To use this example, the user needs to prepare a smart card module.
-  PB10 (USART3_TX) ---> Smartcard Tx Pin
-  PB11 (Pin)       ---> Smartcard Reset Pin
-  PB12 (USART3_CK) ---> Smartcard CK Pin
+  PB10 (USART3_TX, AF open-drain) ---> Smartcard IO (C7); ~10k pull-up to 3V3 recommended
+  PB11 (GPIO)                     ---> Smartcard RST (C2)
+  PB12 (USART3_CK)                ---> Smartcard CK (C3)
+  SCEN connects RX to the TX pad internally; do not short PB10-PB11.
 
 &par Directory contents
 

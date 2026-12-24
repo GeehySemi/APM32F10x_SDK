@@ -3,9 +3,9 @@
  *
  * @brief       This file provides all the DEBUG firmware functions
  *
- * @version     V1.0.4
+ * @version     V1.0.5
  *
- * @date        2022-12-01
+ * @date        2026-11-09
  *
  * @attention
  *
@@ -87,15 +87,6 @@ uint32_t DBGMCU_ReadREVID(void)
  *                      @arg DBGMCU_TMR7_STOP         : TMR7 counter stopped when Core is halted
  *                      @arg DBGMCU_TMR8_STOP         : TMR8 counter stopped when Core is halted
  *                      @arg DBGMCU_CAN2_STOP         : Debug CAN2 stopped when Core is halted
- *                      @arg DBGMCU_TMR15_STOP        : TMR15 counter stopped when Core is halted
- *                      @arg DBGMCU_TMR16_STOP        : TMR16 counter stopped when Core is halted
- *                      @arg DBGMCU_TMR17_STOP        : TMR17 counter stopped when Core is halted
- *                      @arg DBGMCU_TMR9_STOP         : TMR9 counter stopped when Core is halted
- *                      @arg DBGMCU_TMR10_STOP        : TMR10 counter stopped when Core is halted
- *                      @arg DBGMCU_TMR11_STOP        : TMR11 counter stopped when Core is halted
- *                      @arg DBGMCU_TMR12_STOP        : TMR12 counter stopped when Core is halted
- *                      @arg DBGMCU_TMR13_STOP        : TMR13 counter stopped when Core is halted
- *                      @arg DBGMCU_TMR14_STOP        : TMR14 counter stopped when Core is halted
  *
  * @retval      None
  */
@@ -127,15 +118,6 @@ void DBGMCU_Enable(uint32_t periph)
  *                      @arg DBGMCU_TMR7_STOP         : TMR7 counter stopped when Core is halted
  *                      @arg DBGMCU_TMR8_STOP         : TMR8 counter stopped when Core is halted
  *                      @arg DBGMCU_CAN2_STOP         : Debug CAN2 stopped when Core is halted
- *                      @arg DBGMCU_TMR15_STOP        : TMR15 counter stopped when Core is halted
- *                      @arg DBGMCU_TMR16_STOP        : TMR16 counter stopped when Core is halted
- *                      @arg DBGMCU_TMR17_STOP        : TMR17 counter stopped when Core is halted
- *                      @arg DBGMCU_TMR9_STOP         : TMR9 counter stopped when Core is halted
- *                      @arg DBGMCU_TMR10_STOP        : TMR10 counter stopped when Core is halted
- *                      @arg DBGMCU_TMR11_STOP        : TMR11 counter stopped when Core is halted
- *                      @arg DBGMCU_TMR12_STOP        : TMR12 counter stopped when Core is halted
- *                      @arg DBGMCU_TMR13_STOP        : TMR13 counter stopped when Core is halted
- *                      @arg DBGMCU_TMR14_STOP        : TMR14 counter stopped when Core is halted
  *
  * @retval      None
  */
