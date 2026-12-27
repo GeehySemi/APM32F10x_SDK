@@ -17,13 +17,13 @@ jobs:
           set -euo pipefail
           gh api --paginate repos/GeehySemi/APM32F10x_SDK/tags --jq '.[] | [.name,.commit.sha] | @tsv' > tags
           gh release list --limit 100
-          for pair in v2.0.0:cb084dd9ce994cc6fc449f692cdc78f34d7e2edb v2.0.1:952ad3ed981f6e0e23dc858701cf0527925c1a45; do
+          for pair in v2.0.0:8dcba0d20b2c06717e5758e9f74977e3ca78d938 v2.0.1:952ad3ed981f6e0e23dc858701cf0527925c1a45; do
             tag=${pair%:*}
             sha=${pair#*:}
             gh api repos/GeehySemi/APM32F10x_SDK/commits/$sha --jq .sha | grep -Fx "$sha"
             awk -v tag="$tag" -v sha="$sha" 'tolower($1)==tag && $2!=sha {exit 1}' tags
           done
-          for pair in v2.0.0:cb084dd9ce994cc6fc449f692cdc78f34d7e2edb v2.0.1:952ad3ed981f6e0e23dc858701cf0527925c1a45; do
+          for pair in v2.0.0:8dcba0d20b2c06717e5758e9f74977e3ca78d938 v2.0.1:952ad3ed981f6e0e23dc858701cf0527925c1a45; do
             tag=${pair%:*}
             sha=${pair#*:}
             existing=$(awk -v t="$tag" 'tolower($1)==t {print $1;exit}' tags)
