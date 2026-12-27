@@ -22,3 +22,12 @@ This SDK is governed by the original Geehy Semiconductor Software License Agreem
 ## Source
 
 [Geehy official software development tools](https://global.geehy.com/design/software)
+
+## SDK version history
+
+| Version | Source tree | Repository snapshot |
+| --- | --- | --- |
+| V2.0.1 | [Browse](https://github.com/GeehySemi/APM32F10x_SDK/tree/952ad3ed981f6e0e23dc858701cf0527925c1a45) | [Download ZIP](https://github.com/GeehySemi/APM32F10x_SDK/archive/952ad3ed981f6e0e23dc858701cf0527925c1a45.zip) |
+| V2.0.0 | [Browse](https://github.com/GeehySemi/APM32F10x_SDK/tree/cb084dd9ce994cc6fc449f692cdc78f34d7e2edb) | [Download ZIP](https://github.com/GeehySemi/APM32F10x_SDK/archive/cb084dd9ce994cc6fc449f692cdc78f34d7e2edb.zip) |
+
+These ZIP files contain GitHub source snapshots. For the original vendor package and its checksum, see Package information above.
